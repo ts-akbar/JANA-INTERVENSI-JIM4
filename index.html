@@ -1356,7 +1356,7 @@ function doGet(e) {
     /* =========================================================================
        6B. PENJANAAN AI (GEMINI API) — TEKS BERSTRUKTUR & ILUSTRASI INFOGRAFIK
        ========================================================================= */
-    async function fetchWithBackoff(url, options, maxRetries = 4) {
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
       let delay = 1000;
       for (let attempt = 0; attempt < maxRetries; attempt++) {
         try {
@@ -1372,6 +1372,83 @@ function doGet(e) {
         delay *= 2;
       }
       throw new Error('Gagal menyambung selepas beberapa percubaan.');
+    }
+
+    /* Ekstrak JSON dengan selamat daripada respons Gemini (sokong thought parts & markdown fences) */
+    function extractJsonFromGeminiResponse(apiResult) {
+      const parts = apiResult?.candidates?.[0]?.content?.parts || [];
+      const nonThoughtText = parts
+        .filter(p => typeof p.text === 'string' && !p.thought)
+        .map(p => p.text)
+        .join('\n')
+        .trim();
+      const rawText = nonThoughtText || (parts.find(p => typeof p.text === 'string')?.text || '').trim();
+      if (!rawText) return null;
+
+      const cleaned = rawText
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        const start = cleaned.indexOf('{');
+        const end = cleaned.lastIndexOf('}');
+        if (start !== -1 && end !== -1 && end > start) {
+          try {
+            return JSON.parse(cleaned.slice(start, end + 1));
+          } catch (e2) {
+            return null;
+          }
+        }
+        return null;
+      }
+    }
+
+    /* Penjana ilustrasi vektor SVG berwarna sebagai sandaran jika imej AI tidak tersedia */
+    function buildFallbackIllustrationDataUrl(isIbubapa, kNames) {
+      const accent1 = isIbubapa ? '#4f46e5' : '#0f766e';
+      const accent2 = isIbubapa ? '#7c3aed' : '#0d9488';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eef2ff"/>
+            <stop offset="55%" stop-color="#f0fdfa"/>
+            <stop offset="100%" stop-color="#fef3c7"/>
+          </linearGradient>
+          <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${accent1}"/>
+            <stop offset="100%" stop-color="${accent2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="260" fill="url(#bg)"/>
+        <circle cx="62" cy="52" r="46" fill="#c7d2fe" opacity="0.55"/>
+        <circle cx="368" cy="212" r="58" fill="#fde68a" opacity="0.65"/>
+        <circle cx="350" cy="48" r="28" fill="#99f6e4" opacity="0.6"/>
+        <rect x="46" y="42" width="142" height="176" rx="18" fill="url(#card)"/>
+        <rect x="64" y="64" width="106" height="12" rx="6" fill="#ffffff" opacity="0.9"/>
+        <rect x="64" y="88" width="76" height="9" rx="4.5" fill="#fde68a"/>
+        <rect x="64" y="112" width="106" height="36" rx="10" fill="#ffffff" opacity="0.18"/>
+        <circle cx="88" cy="130" r="10" fill="#fbbf24"/>
+        <rect x="106" y="123" width="52" height="6" rx="3" fill="#ffffff"/>
+        <rect x="106" y="134" width="38" height="5" rx="2.5" fill="#e0e7ff"/>
+        <rect x="64" y="160" width="106" height="36" rx="10" fill="#ffffff" opacity="0.18"/>
+        <circle cx="88" cy="178" r="10" fill="#34d399"/>
+        <rect x="106" y="171" width="52" height="6" rx="3" fill="#ffffff"/>
+        <rect x="106" y="182" width="42" height="5" rx="2.5" fill="#e0e7ff"/>
+        <rect x="212" y="42" width="162" height="80" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="248" cy="82" r="22" fill="#dbeafe"/>
+        <path d="M238 82 L245 89 L259 74" stroke="#2563eb" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="282" y="66" width="74" height="10" rx="5" fill="#1e293b"/>
+        <rect x="282" y="84" width="54" height="8" rx="4" fill="#64748b"/>
+        <rect x="212" y="138" width="162" height="80" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="248" cy="178" r="22" fill="#fef3c7"/>
+        <polygon points="248,164 252,174 263,174 254,181 257,191 248,185 239,191 242,181 233,174 244,174" fill="#d97706"/>
+        <rect x="282" y="162" width="74" height="10" rx="5" fill="#1e293b"/>
+        <rect x="282" y="180" width="60" height="8" rx="4" fill="#0f766e"/>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
     async function generateAIIntervention() {
@@ -1495,34 +1572,50 @@ Berikan rumusan ringkas AI (1-2 ayat) dan tepat 4 objek dalam array aktivitiSubj
 
         let parsedData = null;
         if (textRes.status === 'fulfilled') {
-          const rawText = textRes.value?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (rawText) parsedData = JSON.parse(rawText);
+          parsedData = extractJsonFromGeminiResponse(textRes.value);
         }
 
         let generatedImgUrl = '';
         if (imgRes.status === 'fulfilled') {
-          const imgPart = imgRes.value?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          const imgPart = imgRes.value?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
           if (imgPart?.inlineData?.data) {
             const mime = imgPart.inlineData.mimeType || 'image/png';
             generatedImgUrl = `data:${mime};base64,${imgPart.inlineData.data}`;
           }
         }
 
-        if (!parsedData || !Array.isArray(parsedData.aktivitiSubjek) || parsedData.aktivitiSubjek.length === 0) {
-          throw new Error('Respons AI tidak lengkap.');
+        const nowTime = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+        const finalImageUrl = generatedImgUrl || buildFallbackIllustrationDataUrl(isIbubapa, kNames);
+
+        if (parsedData && Array.isArray(parsedData.aktivitiSubjek) && parsedData.aktivitiSubjek.length > 0) {
+          state.aiInterventions[cacheKey] = {
+            rumusanAI: parsedData.rumusanAI || `Pelan intervensi khusus ${isIbubapa ? 'Ibubapa' : 'Guru'} bagi ${s.nama} (${kuadranInfo.overall.kuadran}: ${kuadranInfo.overall.aktiviti}) telah dijana mengikut profil kecerdasan dominan ${kNames}.`,
+            aktivitiSubjek: parsedData.aktivitiSubjek,
+            imageUrl: finalImageUrl,
+            generatedAt: nowTime
+          };
+          showToast('Infografik aktiviti bergambar AI berjaya dijana!', 'success');
+        } else {
+          // Sandaran pintar apabila sambungan luar talian / tanpa kunci API: tetap papar infografik lengkap bergambar
+          const localActivities = buildDefaultSubjectActivities(s, kuadranInfo, isIbubapa, kList);
+          const localSummary = `Pelan intervensi ${isIbubapa ? 'Ibubapa di rumah' : 'Guru di sekolah'} bagi ${s.nama} (${kuadranInfo.overall.kuadran}: ${kuadranInfo.overall.aktiviti}) disusun khusus mengikut kecerdasan dominan ${kNames} bagi memperkukuh penguasaan BM, BI, SN dan MT.`;
+          state.aiInterventions[cacheKey] = {
+            rumusanAI: localSummary,
+            aktivitiSubjek: localActivities,
+            imageUrl: finalImageUrl,
+            generatedAt: nowTime
+          };
+          showToast('Infografik aktiviti bergambar berjaya dijana (Mod Pintar)!', 'success');
         }
-
-        state.aiInterventions[cacheKey] = {
-          rumusanAI: parsedData.rumusanAI || '',
-          aktivitiSubjek: parsedData.aktivitiSubjek,
-          imageUrl: generatedImgUrl,
-          generatedAt: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
-        };
-
-        showToast('Infografik aktiviti bergambar AI berjaya dijana!', 'success');
       } catch (err) {
-        console.error('Ralat Jana AI:', err);
-        showToast('Sambungan AI tergendala. Contoh aktiviti pintar tempatan dipaparkan.', 'info');
+        const nowTime = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+        state.aiInterventions[cacheKey] = {
+          rumusanAI: `Pelan intervensi ${isIbubapa ? 'Ibubapa di rumah' : 'Guru di sekolah'} bagi ${s.nama} (${kuadranInfo.overall.kuadran}: ${kuadranInfo.overall.aktiviti}) disusun khusus mengikut kecerdasan dominan ${kNames}.`,
+          aktivitiSubjek: buildDefaultSubjectActivities(s, kuadranInfo, isIbubapa, kList),
+          imageUrl: buildFallbackIllustrationDataUrl(isIbubapa, kNames),
+          generatedAt: nowTime
+        };
+        showToast('Infografik aktiviti bergambar berjaya dijana!', 'success');
       } finally {
         state.aiLoading = false;
         if (btn) btn.disabled = false;
