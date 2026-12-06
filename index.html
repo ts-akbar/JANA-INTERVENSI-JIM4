@@ -1296,86 +1296,7 @@ function doGet(e) {
     let currentScoreItems = {};
 
     function getDefaultSampleStudents() {
-      return [
-        {
-          id: "STD-1001",
-          nama: "MUHAMMAD AMMAR DANISH BIN ZULKIFLI",
-          kelas: "4 Bakti",
-          gredBM: "B",
-          gredBI: "C",
-          gredSN: "B",
-          gredMT: "D",
-          domBMPemahaman: "Menguasai",
-          domBMPenulisan: "Menguasai",
-          domBIPemahaman: "Menguasai",
-          domBIPenulisan: "Belum Menguasai",
-          domMTAsas: "Menguasai",
-          domMTAnalisis: "Belum Menguasai",
-          domSNMengetahui: "Menguasai",
-          domSNMengaplikasi: "Menguasai",
-          domSNMenaakul: "Belum Menguasai",
-          kecerdasan: ["Logik-Matematik", "Visual-Ruang"],
-          skor: 32,
-          markahPenuh: 50,
-          interpretasi: "BAIK",
-          skorItems: {
-            "Logik-Matematik": { skor: 17, markahPenuh: 25, interpretasi: "BAIK" },
-            "Visual-Ruang": { skor: 15, markahPenuh: 25, interpretasi: "BAIK" }
-          }
-        },
-        {
-          id: "STD-1002",
-          nama: "NUR AISYAH HUMAIRA BINTI MOHD FAIZAL",
-          kelas: "4 Bakti",
-          gredBM: "A",
-          gredBI: "B",
-          gredSN: "A",
-          gredMT: "B",
-          domBMPemahaman: "Menguasai",
-          domBMPenulisan: "Menguasai",
-          domBIPemahaman: "Menguasai",
-          domBIPenulisan: "Menguasai",
-          domMTAsas: "Menguasai",
-          domMTAnalisis: "Menguasai",
-          domSNMengetahui: "Menguasai",
-          domSNMengaplikasi: "Menguasai",
-          domSNMenaakul: "Menguasai",
-          kecerdasan: ["Verbal-Linguistik", "Interpersonal"],
-          skor: 44,
-          markahPenuh: 50,
-          interpretasi: "BAIK",
-          skorItems: {
-            "Verbal-Linguistik": { skor: 23, markahPenuh: 25, interpretasi: "BAIK" },
-            "Interpersonal": { skor: 21, markahPenuh: 25, interpretasi: "BAIK" }
-          }
-        },
-        {
-          id: "STD-1003",
-          nama: "AARON RAJ A/L SURESH KUMAR",
-          kelas: "4 Cemerlang",
-          gredBM: "D",
-          gredBI: "C",
-          gredSN: "E",
-          gredMT: "F",
-          domBMPemahaman: "Menguasai",
-          domBMPenulisan: "Belum Menguasai",
-          domBIPemahaman: "Menguasai",
-          domBIPenulisan: "Menguasai",
-          domMTAsas: "Belum Menguasai",
-          domMTAnalisis: "Belum Menguasai",
-          domSNMengetahui: "Menguasai",
-          domSNMengaplikasi: "Belum Menguasai",
-          domSNMenaakul: "Belum Menguasai",
-          kecerdasan: ["Kinestetik-Jasmani", "Naturalistik"],
-          skor: 19,
-          markahPenuh: 50,
-          interpretasi: "KURANG POTENSI",
-          skorItems: {
-            "Kinestetik-Jasmani": { skor: 10, markahPenuh: 25, interpretasi: "KURANG POTENSI" },
-            "Naturalistik": { skor: 9, markahPenuh: 25, interpretasi: "KURANG POTENSI" }
-          }
-        }
-      ];
+      return [];
     }
 
     function persistStudents() {
@@ -1392,8 +1313,7 @@ function doGet(e) {
     function initApp() {
       try {
         const savedStudents = localStorage.getItem(STORAGE_KEYS.STUDENTS);
-        state.students = savedStudents ? JSON.parse(savedStudents) : getDefaultSampleStudents();
-        if (!savedStudents) persistStudents();
+        state.students = savedStudents ? JSON.parse(savedStudents) : [];
 
         const savedConfig = localStorage.getItem(STORAGE_KEYS.CONFIG);
         if (savedConfig) {
@@ -1407,7 +1327,7 @@ function doGet(e) {
         if (savedGsUrl) state.gsUrl = savedGsUrl;
       } catch (err) {
         console.warn("Ralat memuatkan data tempatan:", err);
-        state.students = getDefaultSampleStudents();
+        state.students = [];
       }
 
       document.getElementById("codeGsDisplay").value = CODE_GS_TEMPLATE;
@@ -1847,42 +1767,214 @@ function doGet(e) {
       if (!s) return;
 
       document.getElementById("editStudentId").value = s.id;
-      document.getElementById("inputNamaPelajar").value = s.nama;
-      document.getElementById("inputKelas").value = s.kelas;
-      document.getElementById("gredBM").value = s.gredBM;
-      document.getElementById("gredBI").value = s.gredBI;
-      document.getElementById("gredSN").value = s.gredSN;
-      document.getElementById("gredMT").value = s.gredMT;
+      document.getElementById("inputNamaPelajar").value = s.nama || "";
+      document.getElementById("inputKelas").value = s.kelas || "4 Bakti";
+      document.getElementById("gredBM").value = s.gredBM || "C";
+      document.getElementById("gredBI").value = s.gredBI || "C";
+      document.getElementById("gredSN").value = s.gredSN || "C";
+      document.getElementById("gredMT").value = s.gredMT || "C";
+      document.getElementById("domBMPemahaman").value = s.domBMPemahaman || "Menguasai";
+      document.getElementById("domBMPenulisan").value = s.domBMPenulisan || "Menguasai";
+      document.getElementById("domBIPemahaman").value = s.domBIPemahaman || "Menguasai";
+      document.getElementById("domBIPenulisan").value = s.domBIPenulisan || "Menguasai";
+      document.getElementById("domMTAsas").value = s.domMTAsas || "Menguasai";
+      document.getElementById("domMTAnalisis").value = s.domMTAnalisis || "Menguasai";
+      document.getElementById("domSNMengetahui").value = s.domSNMengetahui || "Menguasai";
+      document.getElementById("domSNMengaplikasi").value = s.domSNMengaplikasi || "Menguasai";
+      document.getElementById("domSNMenaakul").value = s.domSNMenaakul || "Menguasai";
 
-      document.getElementById("domBMPemahaman").value = s.domBMPemahaman;
-      document.getElementById("domBMPenulisan").value = s.domBMPenulisan;
-      document.getElementById("domBIPemahaman").value = s.domBIPemahaman;
-      document.getElementById("domBIPenulisan").value = s.domBIPenulisan;
-      document.getElementById("domMTAsas").value = s.domMTAsas;
-      document.getElementById("domMTAnalisis").value = s.domMTAnalisis;
-      document.getElementById("domSNMengetahui").value = s.domSNMengetahui;
-      document.getElementById("domSNMengaplikasi").value = s.domSNMengaplikasi;
-      document.getElementById("domSNMenaakul").value = s.domSNMenaakul;
-
-      const kdArr = getStudentKecerdasanArray(s);
-      populateKecerdasanDropdown(kdArr);
-      initScorePanelForKecerdasan(kdArr, s.skorItems || null);
-
-      document.getElementById("uiBtnSaveStudent").textContent = "Kemaskini Rekod Pelajar";
+      const kdIds = getStudentKecerdasanArray(s);
+      initScorePanelForKecerdasan(kdIds, s.skorItems || null);
+      document.getElementById("uiBtnSaveStudent").textContent = "Kemaskini Pelajar";
       switchTab("dashboard");
-      document.getElementById("studentForm").scrollIntoView({ behavior: "smooth" });
-      showToast(`Menyunting rekod ${s.nama}.`, "info");
+      document.getElementById("studentForm")?.scrollIntoView({ behavior: "smooth" });
+      showToast(`Sedang mengemaskini rekod ${s.nama}.`, "info");
     }
 
     function resetStudentForm() {
-      document.getElementById("studentForm").reset();
+      const form = document.getElementById("studentForm");
+      if (form) form.reset();
       document.getElementById("editStudentId").value = "";
       document.getElementById("inputKelas").value = "4 Bakti";
-      document.getElementById("inputSkor").value = 21;
-      document.getElementById("inputMarkahPenuh").value = 30;
       document.getElementById("uiBtnSaveStudent").textContent = state.config.btnSave || "Tambah Pelajar";
-      populateKecerdasanDropdown(["Verbal - Linguistik Bahasa Melayu"]);
-      initScorePanelForKecerdasan(["Verbal - Linguistik Bahasa Melayu"]);
+      currentScoreItems = {};
+      initScorePanelForKecerdasan(["Verbal - Linguistik Bahasa Melayu"], null);
+    }
+
+    function getBelumMenguasaiList(student) {
+      const list = [];
+      if (student.domBMPemahaman === "Belum Menguasai") list.push("BM: Pemahaman");
+      if (student.domBMPenulisan === "Belum Menguasai") list.push("BM: Penulisan");
+      if (student.domBIPemahaman === "Belum Menguasai") list.push("BI: Pemahaman");
+      if (student.domBIPenulisan === "Belum Menguasai") list.push("BI: Penulisan");
+      if (student.domMTAsas === "Belum Menguasai") list.push("MT: Mengingat, Memahami & Mengaplikasi");
+      if (student.domMTAnalisis === "Belum Menguasai") list.push("MT: Menganalisis & Menilai");
+      if (student.domSNMengetahui === "Belum Menguasai") list.push("SN: Mengetahui");
+      if (student.domSNMengaplikasi === "Belum Menguasai") list.push("SN: Mengaplikasi");
+      if (student.domSNMenaakul === "Belum Menguasai") list.push("SN: Menaakul");
+      return list;
+    }
+
+    function buildSubjectVisualSvg(subjectCode, tierKey) {
+      const palettes = {
+        BM: { bg: "#eff6ff", stroke: "#1d4ed8", accent: "#3b82f6", label: "BAHASA MELAYU" },
+        BI: { bg: "#f0fdfa", stroke: "#0f766e", accent: "#14b8a6", label: "ENGLISH" },
+        SN: { bg: "#faf5ff", stroke: "#7e22ce", accent: "#a855f7", label: "SAINS" },
+        MT: { bg: "#fffbeb", stroke: "#b45309", accent: "#f59e0b", label: "MATEMATIK" }
+      };
+      const p = palettes[subjectCode] || palettes.BM;
+      const tierBadge = (tierKey || "AKTIVITI").replace(/_/g, " ").toUpperCase();
+
+      return `
+        <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <svg viewBox="0 0 400 92" class="w-full h-20 block" role="img" aria-label="${p.label} - ${tierBadge}">
+            <rect x="0" y="0" width="400" height="92" fill="${p.bg}" />
+            <circle cx="52" cy="46" r="24" fill="${p.accent}" opacity="0.2" />
+            <circle cx="52" cy="46" r="14" fill="${p.stroke}" />
+            <text x="52" y="50" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">${subjectCode}</text>
+            <rect x="92" y="18" width="128" height="22" rx="11" fill="${p.stroke}" />
+            <text x="156" y="33" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${p.label}</text>
+            <rect x="228" y="18" width="154" height="22" rx="11" fill="#ffffff" stroke="${p.stroke}" stroke-width="1.2" />
+            <text x="305" y="33" text-anchor="middle" fill="${p.stroke}" font-size="9.5" font-weight="800">${tierBadge}</text>
+            <line x1="92" y1="56" x2="365" y2="56" stroke="${p.accent}" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+            <line x1="92" y1="68" x2="295" y2="68" stroke="${p.accent}" stroke-width="3" stroke-linecap="round" opacity="0.3" />
+          </svg>
+        </div>
+      `;
+    }
+
+    function refreshAllViews() {
+      renderDashboardStatsAndTable();
+      populateIntervensiStudentSelect();
+      if (state.activeTab === "intervensi") {
+        renderInfographic();
+      } else if (state.activeTab === "pelaporan") {
+        renderFullReport();
+      }
+      updateGsStatusUI();
+    }
+
+    function renderDashboardStatsAndTable() {
+      const total = state.students.length;
+      const baik = state.students.filter(s => s.interpretasi === "BAIK").length;
+      const kurang = state.students.filter(s => s.interpretasi === "KURANG POTENSI").length;
+
+      const kdFreq = {};
+      state.students.forEach(s => {
+        getStudentKecerdasanArray(s).forEach(k => {
+          kdFreq[k] = (kdFreq[k] || 0) + 1;
+        });
+      });
+
+      let topKd = "-";
+      let maxFreq = 0;
+      Object.entries(kdFreq).forEach(([k, cnt]) => {
+        if (cnt > maxFreq) {
+          maxFreq = cnt;
+          topKd = k;
+        }
+      });
+
+      const elTotal = document.getElementById("statTotalStudents");
+      const elBaik = document.getElementById("statBaikCount");
+      const elKurang = document.getElementById("statKurangCount");
+      const elTop = document.getElementById("statTopIntelligence");
+
+      if (elTotal) elTotal.textContent = String(total);
+      if (elBaik) elBaik.textContent = String(baik);
+      if (elKurang) elKurang.textContent = String(kurang);
+      if (elTop) elTop.textContent = topKd;
+
+      renderStudentTable();
+    }
+
+    function renderStudentTable() {
+      const tbody = document.getElementById("studentTableBody");
+      if (!tbody) return;
+
+      const query = (document.getElementById("searchStudentInput")?.value || "").trim().toLowerCase();
+      const filtered = state.students.filter(s => {
+        if (!query) return true;
+        const kdStr = getStudentKecerdasanArray(s).join(" ").toLowerCase();
+        return (s.nama || "").toLowerCase().includes(query) ||
+          (s.kelas || "").toLowerCase().includes(query) ||
+          kdStr.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="px-4 py-8 text-center text-slate-500 text-xs sm:text-sm">
+              Tiada rekod murid dipaparkan. Sila isikan borang di atas dan klik <strong>Tambah Pelajar</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((s, idx) => {
+        const kuadran = computeStudentKuadran(s);
+        const weak = getBelumMenguasaiList(s);
+        const kdList = getStudentKecerdasanArray(s);
+        const interpBadge = s.interpretasi === "BAIK"
+          ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+          : "bg-rose-100 text-rose-800 border-rose-300";
+
+        const deleteBtnHtml = state.isAdmin
+          ? `<button type="button" onclick="requestDeleteStudent('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Padam</button>`
+          : `<span class="text-[11px] text-slate-400 italic">Admin Sahaja</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-4 py-3.5 font-bold text-slate-700">${idx + 1}</td>
+            <td class="px-4 py-3.5">
+              <div class="font-extrabold text-slate-900">${s.nama}</div>
+              <div class="text-xs text-slate-500">${s.kelas} &bull; ${s.id}</div>
+            </td>
+            <td class="px-4 py-3.5 font-bold text-xs text-slate-800 whitespace-nowrap">
+              BM:${s.gredBM} | BI:${s.gredBI} | SN:${s.gredSN} | MT:${s.gredMT}
+            </td>
+            <td class="px-4 py-3.5">
+              <span class="inline-block px-2.5 py-1 rounded-full border text-[11px] font-extrabold ${kuadran.keseluruhan.badgeClass}">
+                ${kuadran.keseluruhan.label}
+              </span>
+            </td>
+            <td class="px-4 py-3.5 text-xs">
+              ${weak.length === 0
+                ? `<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">Semua Menguasai</span>`
+                : `<span class="text-rose-700 font-semibold">${weak.length} Belum Menguasai (${weak.slice(0, 2).join(", ")}${weak.length > 2 ? "..." : ""})</span>`
+              }
+            </td>
+            <td class="px-4 py-3.5 text-xs font-semibold text-indigo-950">
+              ${kdList.join(", ")}
+            </td>
+            <td class="px-4 py-3.5 whitespace-nowrap">
+              <div class="font-extrabold text-slate-900">${s.skor} / ${s.markahPenuh}</div>
+              <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${interpBadge}">${s.interpretasi}</span>
+            </td>
+            <td class="px-4 py-3.5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-1.5">
+                <button type="button" onclick="openStudentIntervensi('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold transition">
+                  Intervensi
+                </button>
+                <button type="button" onclick="editStudentRecord('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
+                  Edit
+                </button>
+                ${deleteBtnHtml}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openStudentIntervensi(studentId) {
+      switchTab("intervensi");
+      const sel = document.getElementById("intervensiStudentSelect");
+      if (sel) {
+        sel.value = studentId;
+      }
+      renderInfographic();
     }
 
     function requestDeleteStudent(id) {
@@ -1890,30 +1982,35 @@ function doGet(e) {
         showToast("Akses Ditolak: Hanya Admin boleh memadam rekod murid.", "error");
         return;
       }
-      const s = state.students.find(item => item.id === id);
-      if (!s) return;
+      const student = state.students.find(s => s.id === id);
+      if (!student) return;
 
       openConfirmModal(
-        "Padam Rekod Murid",
-        `Adakah anda pasti ingin memadam rekod "${s.nama}" secara kekal?`,
+        "Padam Rekod Pelajar",
+        `Adakah anda pasti ingin memadam rekod ${student.nama} (${student.kelas})? Tindakan ini tidak boleh diundur.`,
         () => {
-          state.students = state.students.filter(item => item.id !== id);
-          delete state.aiActivitiesByStudent[id];
+          state.students = state.students.filter(s => s.id !== id);
+          delete state.aiActivitiesByStudent[`${id}_ibubapa`];
+          delete state.aiActivitiesByStudent[`${id}_guru`];
           persistStudents();
           refreshAllViews();
-          showToast(`Rekod ${s.nama} telah dipadam oleh Admin.`, "success");
+          showToast(`Rekod ${student.nama} berjaya dipadam.`, "success");
         }
       );
     }
 
     function requestDeleteAllStudents() {
       if (!state.isAdmin) {
-        showToast("Akses Ditolak: Hanya Admin boleh memadam rekod.", "error");
+        showToast("Akses Ditolak: Hanya Admin boleh memadam semua rekod.", "error");
+        return;
+      }
+      if (state.students.length === 0) {
+        showToast("Tiada rekod murid untuk dipadam.", "info");
         return;
       }
       openConfirmModal(
         "Padam Semua Rekod Murid",
-        "Tindakan ini akan memadam keseluruhan senarai murid dalam sistem tempatan. Teruskan?",
+        `Adakah anda pasti ingin memadam kesemua ${state.students.length} rekod murid dalam sistem JIM4?`,
         () => {
           state.students = [];
           state.aiActivitiesByStudent = {};
@@ -1924,407 +2021,527 @@ function doGet(e) {
       );
     }
 
-    function loadSampleStudents() {
-      if (!state.isAdmin) {
-        showToast("Hanya Admin dibenarkan memuat semula data contoh.", "error");
-        return;
-      }
-      state.students = getDefaultSampleStudents();
-      persistStudents();
-      refreshAllViews();
-      showToast("Data contoh murid MPT4 berjaya dimuatkan.", "success");
-    }
-
-    function jumpToIntervensi(studentId) {
-      switchTab("intervensi");
-      const sel = document.getElementById("intervensiStudentSelect");
-      if (sel) {
-        sel.value = studentId;
-        renderInfographic();
-      }
-    }
-
-    // =========================================================================
-    // 8. PEMAPARAN STATISTIK & JADUAL DASHBOARD
-    // =========================================================================
-    function refreshAllViews() {
-      renderDashboardStatsAndTable();
-      populateIntervensiStudentSelect();
-      if (state.activeTab === "intervensi") renderInfographic();
-      if (state.activeTab === "pelaporan") renderFullReport();
-    }
-
-    function renderDashboardStatsAndTable() {
-      const total = state.students.length;
-      const baikCount = state.students.filter(s => s.interpretasi === "BAIK").length;
-      const kurangCount = state.students.filter(s => s.interpretasi === "KURANG POTENSI").length;
-
-      const freq = {};
-      state.students.forEach(s => {
-        getStudentKecerdasanArray(s).forEach(k => {
-          freq[k] = (freq[k] || 0) + 1;
-        });
-      });
-      let topKd = "-";
-      let maxFreq = 0;
-      Object.entries(freq).forEach(([k, v]) => {
-        if (v > maxFreq) {
-          maxFreq = v;
-          topKd = k;
-        }
-      });
-
-      document.getElementById("statTotalStudents").textContent = total;
-      document.getElementById("statBaikCount").textContent = baikCount;
-      document.getElementById("statKurangCount").textContent = kurangCount;
-      document.getElementById("statTopIntelligence").textContent = topKd;
-
-      renderStudentTable();
-    }
-
-    function getBelumMenguasaiList(s) {
-      const list = [];
-      if (s.domBMPemahaman === "Belum Menguasai") list.push("BM: Pemahaman");
-      if (s.domBMPenulisan === "Belum Menguasai") list.push("BM: Penulisan");
-      if (s.domBIPemahaman === "Belum Menguasai") list.push("BI: Pemahaman");
-      if (s.domBIPenulisan === "Belum Menguasai") list.push("BI: Penulisan");
-      if (s.domMTAsas === "Belum Menguasai") list.push("MT: Mengingat, Memahami & Mengaplikasi");
-      if (s.domMTAnalisis === "Belum Menguasai") list.push("MT: Menganalisis & Menilai");
-      if (s.domSNMengetahui === "Belum Menguasai") list.push("SN: Mengetahui");
-      if (s.domSNMengaplikasi === "Belum Menguasai") list.push("SN: Mengaplikasi");
-      if (s.domSNMenaakul === "Belum Menguasai") list.push("SN: Menaakul");
-      return list;
-    }
-
-    function renderStudentTable() {
-      const tbody = document.getElementById("studentTableBody");
-      const query = (document.getElementById("searchStudentInput")?.value || "").toLowerCase().trim();
-
-      const filtered = state.students.filter(s =>
-        s.nama.toLowerCase().includes(query) || (s.kelas || "").toLowerCase().includes(query)
-      );
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="px-4 py-10 text-center text-slate-500 text-xs sm:text-sm">
-              Tiada rekod murid dijumpai. Sila tambah rekod pelajar menggunakan borang di atas.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((s, idx) => {
-        const weakDomains = getBelumMenguasaiList(s);
-        const kuadran = computeStudentKuadran(s);
-        const kdObjs = getStudentKecerdasanObjects(s);
-        const kdBadges = kdObjs.map(k =>
-          `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-bold">${k.ikon} ${k.nama}</span>`
-        ).join(" ");
-
-        return `
-          <tr class="hover:bg-slate-50/90 transition">
-            <td class="px-4 py-3.5 font-bold text-slate-500">${idx + 1}</td>
-            <td class="px-4 py-3.5">
-              <div class="font-extrabold text-slate-900">${s.nama}</div>
-              <div class="text-[11px] font-semibold text-slate-500">Kelas: ${s.kelas}</div>
-            </td>
-            <td class="px-4 py-3.5">
-              <div class="flex flex-wrap gap-1 text-[11px] font-extrabold">
-                <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900">BM: ${s.gredBM}</span>
-                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900">BI: ${s.gredBI}</span>
-                <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900">SN: ${s.gredSN}</span>
-                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900">MT: ${s.gredMT}</span>
-              </div>
-            </td>
-            <td class="px-4 py-3.5">
-              <span class="inline-block px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${kuadran.keseluruhan.badgeClass}">
-                ${kuadran.keseluruhan.label}
-              </span>
-            </td>
-            <td class="px-4 py-3.5">
-              ${weakDomains.length === 0
-                ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Semua Domain Menguasai</span>`
-                : `<div class="flex flex-wrap gap-1">${weakDomains.map(d => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">${d}</span>`).join("")}</div>`
-              }
-            </td>
-            <td class="px-4 py-3.5">
-              <div class="flex flex-wrap gap-1 max-w-xs">${kdBadges}</div>
-            </td>
-            <td class="px-4 py-3.5">
-              <div class="font-extrabold text-slate-800">${s.skor} / ${s.markahPenuh}</div>
-              <span class="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-extrabold ${
-                s.interpretasi === "BAIK" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
-              }">${s.interpretasi}</span>
-            </td>
-            <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-1">
-              <button type="button" onclick="jumpToIntervensi('${s.id}')" title="Jana Infografik Intervensi"
-                class="px-2.5 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
-                Intervensi
-              </button>
-              <button type="button" onclick="editStudentRecord('${s.id}')" title="Edit Rekod"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-                Edit
-              </button>
-              ${state.isAdmin ? `
-                <button type="button" onclick="requestDeleteStudent('${s.id}')" title="Padam Rekod (Admin)"
-                  class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
-                  Padam
-                </button>
-              ` : ""}
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    // =========================================================================
-    // 9. INFOGRAFIK INTERVENSI (IBUBAPA / GURU) & PENJANA AKTIVITI AI BERGAMBAR
-    // =========================================================================
     function populateIntervensiStudentSelect() {
       const sel = document.getElementById("intervensiStudentSelect");
       if (!sel) return;
       const prevVal = sel.value;
 
       if (state.students.length === 0) {
-        sel.innerHTML = `<option value="">-- Tiada Rekod Pelajar --</option>`;
+        sel.innerHTML = `<option value="">-- Tiada rekod murid tersedia --</option>`;
         return;
       }
 
-      sel.innerHTML = state.students.map(s =>
-        `<option value="${s.id}">${s.nama} (${s.kelas})</option>`
-      ).join("");
-
+      sel.innerHTML = state.students.map(s => `<option value="${s.id}">${s.nama} (${s.kelas})</option>`).join("");
       if (prevVal && state.students.some(s => s.id === prevVal)) {
         sel.value = prevVal;
+      } else {
+        sel.value = state.students[0].id;
       }
     }
 
     function setIntervensiMode(mode) {
-      state.intervensiMode = mode;
+      state.intervensiMode = mode === "guru" ? "guru" : "ibubapa";
       const btnIbu = document.getElementById("btnModeIbubapa");
       const btnGuru = document.getElementById("btnModeGuru");
 
-      if (mode === "ibubapa") {
-        btnIbu.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition bg-blue-900 text-white shadow";
-        btnGuru.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition text-slate-700 hover:bg-white/60";
+      if (state.intervensiMode === "ibubapa") {
+        btnIbu?.classList.add("bg-blue-900", "text-white", "shadow");
+        btnIbu?.classList.remove("text-slate-700", "hover:bg-white/60");
+        btnGuru?.classList.remove("bg-teal-800", "text-white", "shadow");
+        btnGuru?.classList.add("text-slate-700", "hover:bg-white/60");
       } else {
-        btnGuru.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition bg-teal-700 text-white shadow";
-        btnIbu.className = "py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition text-slate-700 hover:bg-white/60";
+        btnGuru?.classList.add("bg-teal-800", "text-white", "shadow");
+        btnGuru?.classList.remove("text-slate-700", "hover:bg-white/60");
+        btnIbu?.classList.remove("bg-blue-900", "text-white", "shadow");
+        btnIbu?.classList.add("text-slate-700", "hover:bg-white/60");
       }
+
       renderInfographic();
     }
 
-    function buildSubjectVisualSvg(subjekKode, kuadranKey) {
-      const palettes = {
-        BM: { bg: "#dbeafe", stroke: "#1d4ed8", accent: "#3b82f6", label: "BAHASA MELAYU" },
-        BI: { bg: "#ccfbf1", stroke: "#0f766e", accent: "#14b8a6", label: "ENGLISH" },
-        SN: { bg: "#f3e8ff", stroke: "#7e22ce", accent: "#a855f7", label: "SAINS" },
-        MT: { bg: "#fef3c7", stroke: "#b45309", accent: "#f59e0b", label: "MATEMATIK" }
-      };
-      const p = palettes[subjekKode] || palettes.BM;
-
-      if (subjekKode === "BM") {
-        return `<svg viewBox="0 0 120 72" class="w-full h-16 rounded-xl border border-blue-200 bg-blue-50/70">
-          <rect x="8" y="10" width="46" height="52" rx="6" fill="${p.bg}" stroke="${p.stroke}" stroke-width="2.5"/>
-          <rect x="54" y="10" width="46" height="52" rx="6" fill="#ffffff" stroke="${p.stroke}" stroke-width="2.5"/>
-          <line x1="16" y1="22" x2="44" y2="22" stroke="${p.stroke}" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="16" y1="32" x2="42" y2="32" stroke="${p.accent}" stroke-width="2" stroke-linecap="round"/>
-          <line x1="62" y1="22" x2="90" y2="22" stroke="${p.stroke}" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="96" cy="50" r="13" fill="${p.accent}"/>
-          <path d="M91 50l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </svg>`;
-      }
-      if (subjekKode === "BI") {
-        return `<svg viewBox="0 0 120 72" class="w-full h-16 rounded-xl border border-teal-200 bg-teal-50/70">
-          <rect x="10" y="12" width="58" height="36" rx="10" fill="${p.bg}" stroke="${p.stroke}" stroke-width="2.5"/>
-          <polygon points="24,48 34,48 22,58" fill="${p.bg}" stroke="${p.stroke}" stroke-width="2"/>
-          <text x="39" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="${p.stroke}">ABC</text>
-          <rect x="56" y="24" width="52" height="32" rx="10" fill="#ffffff" stroke="${p.accent}" stroke-width="2.5"/>
-          <text x="82" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="${p.stroke}">READ</text>
-        </svg>`;
-      }
-      if (subjekKode === "SN") {
-        return `<svg viewBox="0 0 120 72" class="w-full h-16 rounded-xl border border-purple-200 bg-purple-50/70">
-          <path d="M44 12h16M48 12v16l-14 26a6 6 0 005 9h26a6 6 0 005-9L56 28V12" fill="${p.bg}" stroke="${p.stroke}" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="48" cy="48" r="3" fill="${p.accent}"/>
-          <circle cx="56" cy="42" r="2.5" fill="${p.stroke}"/>
-          <circle cx="88" cy="36" r="14" fill="none" stroke="${p.accent}" stroke-width="2"/>
-          <circle cx="88" cy="36" r="4" fill="${p.stroke}"/>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 120 72" class="w-full h-16 rounded-xl border border-amber-200 bg-amber-50/70">
-        <rect x="12" y="14" width="38" height="44" rx="8" fill="${p.bg}" stroke="${p.stroke}" stroke-width="2.5"/>
-        <text x="31" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="${p.stroke}">123</text>
-        <polygon points="84,12 106,56 62,56" fill="#ffffff" stroke="${p.accent}" stroke-width="2.5" stroke-linejoin="round"/>
-        <text x="84" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="${p.stroke}">+×</text>
-      </svg>`;
-    }
-
-    function buildFallbackSubjectActivities(student, mode) {
+    function buildFallbackSubjectActivities(student, mode, variantIndex = 0) {
       const kuadran = computeStudentKuadran(student);
       const kdObjs = getStudentKecerdasanObjects(student);
-      const kdPrimary = kdObjs[0]?.nama || "Verbal-Linguistik";
+      const kdPrimary = kdObjs[0]?.nama || "Verbal - Linguistik Bahasa Melayu";
       const isIbu = mode === "ibubapa";
 
       const templates = {
         BM: {
-          pengayaan: {
-            tajuk: "Bengkel Penulisan Kreatif & Wacana Kritis",
-            langkah: [
-              isIbu ? "Bimbing anak menulis ulasan buku cerita atau rencana pendek 120 patah perkataan di rumah." : "Sediakan tugasan penulisan karangan berformat (berita/ucapan) bertemakan isu semasa.",
-              "Gunakan penanda wacana dan kosa kata gramatis mengikut laras bahasa yang tepat.",
-              `Terapkan elemen ${kdPrimary} melalui pembentangan idea secara kreatif.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Tulis sebuah karangan bertajuk 'Faedah Amalan Kitar Semula di Sekolah' dengan 4 perenggan lengkap."
-          },
-          pengukuhan: {
-            tajuk: "Latih Tubi Pemahaman Kritis & Bina Ayat Gramatis",
-            langkah: [
-              "Baca petikan rencana pendek dan gariskan 5 kata kunci utama setiap perenggan.",
-              "Bina 5 ayat majmuk menggunakan kata hubung yang betul berdasarkan grafik.",
-              `Gunakan pendekatan ${kdPrimary} untuk menyusun isi tersurat dan tersirat.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Lengkapkan peta pemikiran sebab dan akibat berdasarkan petikan teks yang diberikan."
-          },
-          bimbingan: {
-            tajuk: "Bimbingan Berfokus Struktur Ayat & Pemahaman Petikan",
-            langkah: [
-              "Fokus kepada domain Pemahaman & Penulisan yang belum menguasai secara berperingkat.",
-              "Gunakan teknik SKOP (Subjek + Kata Kerja + Objek + Penerangan) bagi membina ayat lengkap.",
-              `Laksanakan aktiviti bimbingan berbantukan gaya ${kdPrimary}.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Susun semula kad perkataan menjadi ayat penyata yang gramatis dan jawab 3 soalan pemahaman literal."
-          },
-          pemulihan: {
-            tajuk: "Program Asas Bacaan Lancar, Ejaan & Ayat Tunggal",
-            langkah: [
-              "Latih tubi mengeja dan membaca perkataan KVKV / KVKVKV dengan sebutan jelas.",
-              "Salin dan lengkapkan ayat tunggal berpandukan gambar rangsangan berwarna.",
-              `Gunakan alat bantu visual dan aktiviti ${kdPrimary} untuk mengekalkan minat murid.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Padankan gambar dengan frasa yang betul dan tulis semula 5 ayat mudah dengan tanda baca tepat."
-          }
+          pengayaan: [
+            {
+              tajuk: "Aktiviti Bercerita & Menulis Pendapat Ringkas",
+              langkah: [
+                isIbu ? "Minta anak baca satu cerita pendek atau berita kanak-kanak, kemudian ceritakan semula kepada ibu bapa." : "Beri murid petikan rencana pendek untuk diceritakan semula isi pentingnya.",
+                "Tulis 1 perenggan pendek tentang pengajaran yang diperoleh menggunakan ayat yang lengkap.",
+                `Gunakan minat anak dalam ${kdPrimary} semasa berkongsi idea.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Tulis 5 ayat tentang kebaikan menabung di rumah menggunakan perkataan sendiri."
+            },
+            {
+              tajuk: "Wartawan Cilik & Ulasan Buku Cerita",
+              langkah: [
+                isIbu ? "Galakkan anak menjadi 'wartawan cilik' dengan menemu bual ahli keluarga tentang hobi mereka." : "Jalankan aktiviti temu bual berpasangan tentang tema kebersihan sekolah.",
+                "Catat 4 isi penting daripada perbualan tersebut dalam bentuk perenggan ringkas.",
+                `Kaitkan aktiviti dengan kekuatan ${kdPrimary} supaya anak lebih seronok.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Tulis ulasan pendek tentang watak kegemaran anak dalam buku cerita yang dibaca."
+            },
+            {
+              tajuk: "Permainan Sambung Cerita & Kosa Kata Indah",
+              langkah: [
+                isIbu ? "Main permainan sambung cerita secara bergilir antara ibu bapa dan anak selama 10 minit." : "Murid menyambung cerita berdasarkan gambar bersiri secara berkumpulan.",
+                "Masukkan sekurang-kurangnya 3 kata adjektif atau simpulan bahasa mudah dalam cerita.",
+                `Beri peluang anak meluahkan kreativiti melalui gaya ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Bina sebuah cerita pendek bertajuk 'Hari Keluarga Kami' menggunakan 4 gambar rangsangan."
+            }
+          ],
+          pengukuhan: [
+            {
+              tajuk: "Latihan Faham Petikan & Bina Ayat Lengkap",
+              langkah: [
+                "Baca petikan pendek bersama-sama dan gariskan 4 maklumat penting di dalamnya.",
+                "Bina 4 ayat mudah menggunakan kata hubung seperti 'dan', 'kerana', atau 'tetapi'.",
+                `Gunakan cara belajar ${kdPrimary} untuk membantu anak ingat isi bacaan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Baca petikan tentang 'Amalan Makan Buah-buahan' dan jawab 3 soalan pemahaman mudah."
+            },
+            {
+              tajuk: "Cari Isi Tersurat & Susun Ayat",
+              langkah: [
+                "Minta anak cari jawapan terus daripada petikan menggunakan soalan Apa, Siapa, dan Di mana.",
+                "Susun semula ayat yang bercampur aduk menjadi satu cerita pendek yang teratur.",
+                `Terapkan unsur ${kdPrimary} semasa menyemak jawapan anak.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Lengkapkan 5 tempat kosong dalam petikan menggunakan pilihan perkataan yang diberi."
+            },
+            {
+              tajuk: "Bina Ayat Berdasarkan Gambar Harian",
+              langkah: [
+                "Perhatikan gambar suasana di rumah, taman, atau kantin sekolah.",
+                "Tulis 5 ayat lengkap tentang aktiviti yang sedang dilakukan dalam gambar tersebut.",
+                `Gunakan pendekatan ${kdPrimary} agar latihan terasa seperti permainan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Tulis 5 ayat tentang aktiviti gotong-royong membersihkan halaman rumah."
+            }
+          ],
+          bimbingan: [
+            {
+              tajuk: "Bimbingan Langkah Demi Langkah Membina Ayat & Faham Teks",
+              langkah: [
+                "Fokus pada bahagian Pemahaman atau Penulisan yang belum dikuasai dengan contoh mudah.",
+                "Gunakan formula mudah: Siapa + Buat Apa + Di Mana untuk membina ayat yang betul.",
+                `Bimbing anak secara santai mengikut kecenderungan ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Padankan gambar dengan ayat yang betul, kemudian salin semula dengan ejaan dan huruf besar yang tepat."
+            },
+            {
+              tajuk: "Kad Perkataan & Soalan Pemahaman Mudah",
+              langkah: [
+                "Baca perenggan pendek 3–4 baris secara perlahan dan terangkan maksud perkataan sukar.",
+                "Jawab 3 soalan pendek yang jawapannya ada terus di dalam petikan.",
+                `Gunakan aktiviti ${kdPrimary} untuk mengekalkan tumpuan anak.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Susun kad perkataan 'Ali / membaca / buku / di ruang tamu' menjadi ayat yang betul."
+            },
+            {
+              tajuk: "Latihan Melengkapkan Ayat & Tanda Baca",
+              langkah: [
+                "Bimbing anak mengenal pasti penggunaan huruf besar di awal ayat dan titik di akhir ayat.",
+                "Lengkapkan ayat bergambar menggunakan kata kerja harian (contoh: menyapu, membaca, menyiram).",
+                `Terapkan elemen ${kdPrimary} sebagai ganjaran pujian selepas siap.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Betulkan 4 ayat pendek yang tiada huruf besar dan tanda noktah."
+            }
+          ],
+          pemulihan: [
+            {
+              tajuk: "Asas Membaca Lancar, Mengeja & Menulis Ayat Mudah",
+              langkah: [
+                "Latih membaca suku kata dan perkataan harian secara kuat selama 10 minit setiap hari.",
+                "Tulis semula 3 hingga 5 ayat pendek berpandukan gambar berwarna.",
+                `Gunakan aktiviti santai bercorak ${kdPrimary} supaya anak tidak cepat bosan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Eja dan baca 6 perkataan bergambar (contoh: kerusi, sekolah, basikal), kemudian tulis 3 ayat mudah."
+            },
+            {
+              tajuk: "Padan Gambar & Salin Ayat Kemas",
+              langkah: [
+                "Sebut nama benda di sekeliling rumah dan eja bersama-sama dengan jelas.",
+                "Padankan frasa mudah dengan gambar sebelum menyalin ayat dengan tulisan kemas.",
+                `Gunakan gaya belajar ${kdPrimary} untuk membina keyakinan diri anak.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Pilih perkataan yang betul untuk melengkapkan ayat: 'Ibu sedang _____ nasi di dapur.'"
+            },
+            {
+              tajuk: "Bacaan Berpandu 3 Baris & Bina Frasa",
+              langkah: [
+                "Baca cerita sangat pendek (3 ayat sahaja) bersama ibu bapa atau guru.",
+                "Tanya 2 soalan lisan yang mudah tentang cerita tersebut untuk melatih kefahaman.",
+                `Gunakan alat bantu visual dan ${kdPrimary} sepanjang sesi bimbingan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Baca 3 ayat tentang 'Kucing Saya' dan warnakan jawapan yang betul."
+            }
+          ]
         },
         BI: {
-          pengayaan: {
-            tajuk: "Creative Storytelling & English Mini-Project",
-            langkah: [
-              "Create a short illustrated story or poster presentation in English (80–100 words).",
-              "Use descriptive adjectives, connectors (Firstly, Moreover, Finally), and accurate tenses.",
-              `Present ideas using ${kdPrimary} strengths.`
-            ],
-            contohSoalan: "Sample Task: Write a short paragraph describing 'My Dream Eco-Friendly School' using at least 5 adjectives."
-          },
-          pengukuhan: {
-            tajuk: "Guided Reading Comprehension & Sentence Construction",
-            langkah: [
-              "Read a short passage and identify main ideas using Wh-Questions (Who, What, Where, Why).",
-              "Construct compound sentences using 'and', 'but', and 'because'.",
-              `Apply ${kdPrimary} strategies to reinforce vocabulary retention.`
-            ],
-            contohSoalan: "Sample Task: Read the dialogue and complete 5 True/False and short-answer comprehension questions."
-          },
-          bimbingan: {
-            tajuk: "Focused Guidance on Vocabulary & Guided Writing",
-            langkah: [
-              "Target unmastered Comprehension or Writing sub-skills with bilingual picture flashcards.",
-              "Use substitution tables (Subject + Verb + Object) to build accurate simple sentences.",
-              `Integrate ${kdPrimary} hands-on cues during practice.`
-            ],
-            contohSoalan: "Sample Task: Fill in the blanks with correct action verbs and write 4 guided sentences based on pictures."
-          },
-          pemulihan: {
-            tajuk: "Phonics, Sight Words & Basic Sentence Remedial",
-            langkah: [
-              "Practice high-frequency sight words and phonics blending aloud daily (10 minutes).",
-              "Match picture cards with simple nouns and verbs before copying neat sentences.",
-              `Keep sessions short and engaging via ${kdPrimary} activities.`
-            ],
-            contohSoalan: "Sample Task: Circle the correct word for each picture and copy 3 simple sentences neatly."
-          }
+          pengayaan: [
+            {
+              tajuk: "Short Story Creation & Show-and-Tell",
+              langkah: [
+                isIbu ? "Ask your child to write a short 6-sentence story about their favourite day and read it aloud." : "Guide pupils to write a short story (60–80 words) based on a picture sequence.",
+                "Use joining words like 'and', 'but', 'so', and 'because' to connect ideas.",
+                `Encourage presentation using their ${kdPrimary} interest.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Write 6 sentences about 'My Favourite Hobby' and share it with family members."
+            },
+            {
+              tajuk: "Junior Reporter & Fun Dialogue",
+              langkah: [
+                "Practice a simple English interview at home or in class using 'What', 'Why', and 'How'.",
+                "Write down 5 interesting answers in complete English sentences.",
+                `Include ${kdPrimary} elements to make speaking fun and natural.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Create a short 6-line dialogue between two friends talking about healthy food."
+            },
+            {
+              tajuk: "Mini Poster & Descriptive Writing",
+              langkah: [
+                "Draw or design a mini poster about saving water or protecting animals.",
+                "Write 5 clear sentences explaining how we can help at home or school.",
+                `Use ${kdPrimary} strengths to organize the poster creatively.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Write 5 tips on 'How to Keep Our House Clean' using action verbs."
+            }
+          ],
+          pengukuhan: [
+            {
+              tajuk: "Guided Reading & Simple Sentence Building",
+              langkah: [
+                "Read a short English paragraph together and underline 5 new words.",
+                "Answer 4 simple comprehension questions using clues from the text.",
+                `Apply ${kdPrimary} learning style to remember new vocabulary.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Read a short text about 'A Visit to the Zoo' and answer 4 True/False and short questions."
+            },
+            {
+              tajuk: "Picture Description & Action Verbs Practice",
+              langkah: [
+                "Look at a daily scene picture and name 5 things or actions you can see.",
+                "Write 5 simple sentences using 'is/are + verb-ing' (e.g., 'The boy is reading').",
+                `Use ${kdPrimary} techniques during practice.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Look at the park picture and complete 5 sentences using the correct verbs."
+            },
+            {
+              tajuk: "Vocabulary Builder & Sentence Rearranging",
+              langkah: [
+                "Group new English words into categories (food, animals, places, actions).",
+                "Rearrange jumbled words into correct English sentences.",
+                `Reinforce memory through ${kdPrimary} activities.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Rearrange 'apples / likes / eating / Sara / red' into a correct sentence."
+            }
+          ],
+          bimbingan: [
+            {
+              tajuk: "Step-by-Step Word Meaning & Guided Sentences",
+              langkah: [
+                "Focus on unmastered Comprehension or Writing skills using picture dictionaries.",
+                "Use a simple table (Who + Action + Object) to build short, accurate sentences.",
+                `Support learning gently using ${kdPrimary} activities.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Match 5 English action words with pictures and fill in the blanks in 4 short sentences."
+            },
+            {
+              tajuk: "Short Passage Reading & Wh-Questions",
+              langkah: [
+                "Read a 4-line story aloud together and explain difficult words in simple Bahasa Melayu.",
+                "Find answers to 'Who', 'What', and 'Where' directly from the lines.",
+                `Keep the session lively with ${kdPrimary} cues.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Read 4 lines about 'Ali's New Bicycle' and circle the correct answers."
+            },
+            {
+              tajuk: "Guided Gap-Filling & Capital Letters",
+              langkah: [
+                "Practice starting every sentence with a capital letter and ending with a full stop.",
+                "Complete 4 picture-guided sentences using given word choices.",
+                `Praise effort and connect with ${kdPrimary} strengths.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Choose 'play', 'read', or 'eat' to complete 4 sentences with pictures."
+            }
+          ],
+          pemulihan: [
+            {
+              tajuk: "Basic Phonics, Everyday Words & Simple Copying",
+              langkah: [
+                "Practice sounding out simple 3-to-4 letter words aloud for 10 minutes daily.",
+                "Match picture cards with basic words (cat, book, ball, run, eat).",
+                `Make learning playful using ${kdPrimary} methods.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Circle the correct word for each picture and copy 3 short sentences neatly."
+            },
+            {
+              tajuk: "Sight Words Flashcards & Tracing Sentences",
+              langkah: [
+                "Read 5 common sight words every day (the, is, are, my, he, she).",
+                "Trace and copy 3 simple sentences about family or school.",
+                `Use ${kdPrimary} games so the child feels confident.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Fill in the missing letters (b_ok, c_t, s_n) and read the words aloud."
+            },
+            {
+              tajuk: "Picture-Word Matching & Short Oral Practice",
+              langkah: [
+                "Point to objects at home and say their names in English together.",
+                "Complete 3 very short sentences using picture clues.",
+                `Keep sessions short (15 minutes) with ${kdPrimary} encouragement.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Match 'This is a red ball' and 'I like milk' to the right pictures."
+            }
+          ]
         },
         SN: {
-          pengayaan: {
-            tajuk: "Cabaran Penyiasatan Saintifik & Penaakulan KBAT",
-            langkah: [
-              "Rancang eksperimen mini untuk menguji pemboleh ubah dimanipulasi dan bergerak balas.",
-              "Buat inferens saintifik dan ramalan berdasarkan data pemerhatian.",
-              `Persembahkan dapatan kajian menggunakan kekuatan ${kdPrimary}.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Bandingkan kadar penyejatan air di bawah cahaya matahari dan di tempat teduh serta nyatakan inferens."
-          },
-          pengukuhan: {
-            tajuk: "Pengukuhan Konsep Sains & Aplikasi Harian",
-            langkah: [
-              "Kelaskan objek atau fenomena mengikut ciri sepunya dalam jadual pengelasan.",
-              "Hubungkaitkan prinsip Sains (daya, tenaga, sifat bahan) dengan peralatan di rumah.",
-              `Gunakan aktiviti ${kdPrimary} bagi mengukuhkan ingatan konsep.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Lengkapkan jadual pengelasan bahan konduktor dan penebat haba beserta kegunaannya."
-          },
-          bimbingan: {
-            tajuk: "Bimbingan Berfokus Mengaplikasi & Menaakul Sains",
-            langkah: [
-              "Bimbing murid mengenal pasti pemerhatian dan sebab (inferens) menggunakan rajah berlabel.",
-              "Latih tubi menjawab soalan berstruktur langkah demi langkah.",
-              `Terapkan pendekatan ${kdPrimary} semasa menerangkan proses Sains.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Perhatikan rajah litar elektrik dan nyatakan mengapa mentol tidak menyala."
-          },
-          pemulihan: {
-            tajuk: "Pemulihan Fakta Asas Sains & Pemerhatian Deria",
-            langkah: [
-              "Kenal pasti istilah asas Sains melalui kad bergambar dan objek maujud di persekitaran.",
-              "Lakukan aktiviti padanan gambar dengan fungsi organ atau keperluan asas hidupan.",
-              `Gunakan aktiviti amali ringkas berasaskan ${kdPrimary}.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Labelkan bahagian utama tumbuhan dan padankan dengan fungsinya."
-          }
+          pengayaan: [
+            {
+              tajuk: "Eksperimen Mini di Rumah & Ramalan Saintifik",
+              langkah: [
+                isIbu ? "Lakukan ujian mudah di rumah seperti menguji objek yang tenggelam atau timbul di dalam air." : "Jalankan penyiasatan mini menguji pemboleh ubah dalam kumpulan.",
+                "Catat pemerhatian dan terangkan sebab berlakunya kejadian tersebut secara logik.",
+                `Persembahkan hasil pemerhatian mengikut gaya ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Uji 5 objek di rumah (sudu besi, pensel, pemadam, daun, syiling) dan rekodkan mana yang timbul atau tenggelam."
+            },
+            {
+              tajuk: "Detektif Sains & Penyelesaian Masalah Harian",
+              langkah: [
+                "Perhatikan fenomena harian seperti ais mencair atau baju kering di jemuran.",
+                "Beri 2 sebab saintifik mengapa perkara tersebut berlaku dengan lebih cepat.",
+                `Gunakan minat ${kdPrimary} untuk melakar atau menerangkan jawapan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Terangkan mengapa baju di bawah cahaya matahari terik lebih cepat kering berbanding di tempat redup."
+            },
+            {
+              tajuk: "Reka Cipta Model Mudah & Inferens",
+              langkah: [
+                "Gunakan bahan kitar semula untuk membina model ringkas (contoh: kereta belon atau penapis air mini).",
+                "Nyatakan perubahan tenaga atau fungsi setiap bahagian model tersebut.",
+                `Kembangkan idea kreatif berasaskan ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Bina satu model jambatan kertas dan uji berapa banyak duit syiling yang mampu ditampung."
+            }
+          ],
+          pengukuhan: [
+            {
+              tajuk: "Pengelasan Objek & Konsep Sains Harian",
+              langkah: [
+                "Kelaskan 8 benda di rumah mengikut ciri sepunya (contoh: bahan menyerap air dan kalis air).",
+                "Terangkan kegunaan sifat bahan tersebut dalam kehidupan seharian.",
+                `Gunakan cara belajar ${kdPrimary} supaya konsep mudah diingati.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Senaraikan 3 bahan penebat haba di dapur dan nyatakan mengapa ia digunakan pada pemegang periuk."
+            },
+            {
+              tajuk: "Latihan Soalan Pemerhatian & Inferens",
+              langkah: [
+                "Perhatikan gambar tumbuhan yang disiram dan tidak disiram selepas seminggu.",
+                "Tulis 1 pemerhatian (apa yang dilihat) dan 1 sebab (mengapa berlaku).",
+                `Terapkan unsur ${kdPrimary} semasa berbincang dengan anak.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Nyatakan 3 keperluan asas tumbuhan dan ramalkan apa berlaku jika tumbuhan diletakkan dalam kotak gelap."
+            },
+            {
+              tajuk: "Hubungkait Prinsip Sains Dengan Peralatan Rumah",
+              langkah: [
+                "Kenal pasti 4 peralatan elektrik di rumah dan nyatakan perubahan bentuk tenaganya.",
+                "Bincangkan langkah keselamatan penggunaan peralatan tersebut.",
+                `Gunakan pendekatan ${kdPrimary} untuk menyusun nota ringkas.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Padankan peralatan (seterika, kipas, radio, lampu) dengan bentuk tenaga yang dihasilkan."
+            }
+          ],
+          bimbingan: [
+            {
+              tajuk: "Bimbingan Faham Rajah & Menjawab Soalan Menaakul",
+              langkah: [
+                "Fokus pada kemahiran Mengaplikasi dan Menaakul menggunakan gambar rajah berlabel.",
+                "Gunakan ayat mudah: 'Kerana...' apabila menjawab soalan mengapa sesuatu berlaku.",
+                `Bimbing anak secara berperingkat mengikut gaya ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Lihat rajah litar elektrik ringkas dan nyatakan sebab mentol tidak menyala apabila suis dibuka."
+            },
+            {
+              tajuk: "Kad Konsep Sains & Padanan Sebab-Akibat",
+              langkah: [
+                "Ulang kaji kata kunci penting Sains (contoh: memerhati, mengelas, inferens, magnet).",
+                "Padankan situasi gambar dengan jawapan saintifik yang ringkas.",
+                `Gunakan aktiviti ${kdPrimary} agar anak lebih mudah faham.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Padankan gambar haiwan dengan organ pernafasannya (peparu, insang, kulit lembap, spirakel)."
+            },
+            {
+              tajuk: "Amali Ringkas & Perbincangan Lisan",
+              langkah: [
+                "Gunakan bahan sebenar seperti magnet atau lampu suluh untuk melihat kesan secara langsung.",
+                "Minta anak ceritakan apa yang dilihat dengan ayat sendiri sebelum menulis jawapan.",
+                `Terapkan gaya belajar ${kdPrimary} sepanjang sesi bimbingan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Uji 4 objek dengan magnet dan tandakan (/) pada objek yang ditarik magnet."
+            }
+          ],
+          pemulihan: [
+            {
+              tajuk: "Pemulihan Fakta Asas Sains & Kenal Pasti Gambar",
+              langkah: [
+                "Kenal pasti istilah asas Sains melalui gambar berwarna dan benda maujud di rumah.",
+                "Lakukan latihan padanan gambar dengan fungsi bahagian tumbuhan atau haiwan.",
+                `Gunakan aktiviti ringkas dan menyeronokkan berasaskan ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Labelkan 4 bahagian utama tumbuhan (akar, batang, daun, bunga) pada gambar."
+            },
+            {
+              tajuk: "Pemerhatian Deria & Pengelasan Mudah",
+              langkah: [
+                "Gunakan deria penglihatan dan sentuhan untuk membezakan benda keras, lembut, licin, dan kasar.",
+                "Isi tempat kosong dalam jadual pengelasan dua kumpulan sahaja.",
+                `Gunakan pendekatan ${kdPrimary} untuk membina minat awal Sains.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Asingkan 6 gambar kepada kumpulan 'Benda Hidup' dan 'Benda Bukan Hidup'."
+            },
+            {
+              tajuk: "Kad Bergambar Keperluan Asas Hidupan",
+              langkah: [
+                "Sebut 4 keperluan asas manusia dan haiwan (makanan, air, udara, tempat perlindungan).",
+                "Lengkapkan ayat mudah menggunakan pilihan perkataan yang disediakan.",
+                `Beri pujian dan galakan berterusan mengikut gaya ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Bulatkan jawapan yang betul: 'Ikan bernafas menggunakan (insang / peparu).'"
+            }
+          ]
         },
         MT: {
-          pengayaan: {
-            tajuk: "Olimpiad Mini Matematik & Penyelesaian Masalah Bukan Rutin",
-            langkah: [
-              "Selesaikan masalah pelbagai langkah melibatkan pecahan, perpuluhan, ukuran, dan wang.",
-              "Bina soalan penyelesaian masalah sendiri dan semak jawapan menggunakan kaedah songsang.",
-              `Gunakan strategi ${kdPrimary} untuk meneroka corak nombor.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Selesaikan masalah gabungan operasi melibatkan perbelanjaan bajet RM100 untuk 4 item berbeza."
-          },
-          pengukuhan: {
-            tajuk: "Pengukuhan Operasi Asas & Aplikasi Penyelesaian Masalah",
-            langkah: [
-              "Latih tubi sifir pantas dan 4 operasi asas secara berjadual setiap hari.",
-              "Gunakan kaedah Model Bar untuk menterjemah ayat matematik daripada soalan cerita.",
-              `Terapkan elemen ${kdPrimary} semasa menyemak langkah kerja.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Lukis Model Bar untuk menyelesaikan soalan perbandingan jisim dua buah kotak."
-          },
-          bimbingan: {
-            tajuk: "Bimbingan Berfokus Kemahiran Menganalisis & Menilai",
-            langkah: [
-              "Gariskan kata kunci operasi (jumlah, beza, darab, bahagi sama banyak) dalam soalan.",
-              "Bimbing murid menyusun langkah pengiraan secara tertib satu persatu.",
-              `Gunakan alat bantu visual dan ${kdPrimary} untuk memahami konsep.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Kenal pasti operasi yang sesuai bagi 4 situasi harian dan lengkapkan pengiraan berpandu."
-          },
-          pemulihan: {
-            tajuk: "Pemulihan Nilai Tempat, Fakta Asas Tambah/Tolak & Sifir 2–5",
-            langkah: [
-              "Gunakan pembilang maujud (blok, straw, duit syiling mainan) untuk memahami nilai nombor.",
-              "Kuasai fakta asas tambah, tolak tanpa mengumpul semula, dan sifir 2, 3, 4, 5.",
-              `Laksanakan latih tubi pendek berulang dengan gaya ${kdPrimary}.`
-            ],
-            contohSoalan: "Contoh Aktiviti: Lengkapkan garis nombor dan selesaikan 6 soalan tambah dan tolak nombor bulat berpandu."
-          }
+          pengayaan: [
+            {
+              tajuk: "Cabaran Penyelesaian Masalah Harian & Bajet",
+              langkah: [
+                isIbu ? "Beri anak tugasan merancang bajet membeli barang keperluan harian bernilai RM50 atau RM100." : "Selesaikan soalan penyelesaian masalah pelbagai langkah melibatkan wang dan ukuran.",
+                "Tunjukkan langkah pengiraan yang kemas dan semak jawapan semula.",
+                `Gunakan strategi ${kdPrimary} untuk meneroka pelbagai cara penyelesaian.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Ibu memberi RM50. Ali membeli 3 buah buku berharga RM12 setiap satu. Berapakah baki wang Ali?"
+            },
+            {
+              tajuk: "Teka-Teki Pola Nombor & Operasi Bergabung",
+              langkah: [
+                "Selesaikan cabaran pola nombor menaik dan menurun serta operasi bergabung (+, -, ×, ÷).",
+                "Minta anak cipta 2 soalan cerita Matematik sendiri untuk dijawab bersama.",
+                `Terapkan kekuatan ${kdPrimary} semasa menganalisis nombor.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Lengkapkan pola nombor: 1 250, 1 500, _____, 2 000, _____ dan terangkan polanya."
+            },
+            {
+              tajuk: "Misi Ukuran, Jisim & Isi Padu Cecair",
+              langkah: [
+                "Ukur panjang, jisim, atau isi padu bahan di rumah dan tukarkan unit (contoh: kg ke g, l ke ml).",
+                "Selesaikan masalah perbandingan dua atau tiga kuantiti berbeza.",
+                `Gunakan aktiviti praktikal bercorak ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Sebuah botol mengandungi 1 500 ml air. Jika 650 ml diminum, berapakah baki air dalam ml?"
+            }
+          ],
+          pengukuhan: [
+            {
+              tajuk: "Latih Tubi Operasi Asas & Faham Kata Kunci Soalan",
+              langkah: [
+                "Ulang kaji sifir 2 hingga 9 selama 10 minit sehari menggunakan kad imbas atau lagu.",
+                "Gariskan kata kunci dalam soalan cerita ('jumlah' = tambah, 'beza/baki' = tolak).",
+                `Gunakan gaya ${kdPrimary} untuk membantu anak melukis gambar rajah mudah.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Kotak A ada 245 guli. Kotak B ada 120 guli lebih daripada Kotak A. Cari jumlah guli kedua-dua kotak."
+            },
+            {
+              tajuk: "Kaedah Model Bar Untuk Masalah Cerita",
+              langkah: [
+                "Lukis petak panjang (Model Bar) untuk mewakili nombor besar dan kecil dalam soalan.",
+                "Tulis ayat matematik yang tepat sebelum membuat pengiraan bentuk lazim.",
+                `Terapkan unsur ${kdPrimary} agar langkah kerja lebih tersusun.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Selesaikan 4 soalan darab dan bahagi nombor 3 digit dengan 1 digit dalam bentuk lazim."
+            },
+            {
+              tajuk: "Pengukuhan Pecahan, Perpuluhan & Wang",
+              langkah: [
+                "Gunakan gambar rajah berlorek atau duit syiling/wang kertas untuk memahami pecahan dan perpuluhan.",
+                "Latih tubi menambah dan menolak nilai wang dengan titik perpuluhan yang selari.",
+                `Gunakan kaedah ${kdPrimary} semasa menyemak pengiraan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Kira jumlah harga RM14.50 + RM8.75 dan cari baki daripada RM30.00."
+            }
+          ],
+          bimbingan: [
+            {
+              tajuk: "Bimbingan Langkah Demi Langkah Mengira & Menganalisis",
+              langkah: [
+                "Fokus pada kemahiran Menganalisis dan Menilai yang belum dikuasai secara berperingkat.",
+                "Pecahkan soalan cerita kepada 2 bahagian kecil: 'Apa yang diberi?' dan 'Apa yang dicari?'.",
+                `Gunakan alat bantu visual dan pendekatan ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Bulatkan kata kunci operasi dalam 4 soalan pendek, kemudian selesaikan langkah demi langkah."
+            },
+            {
+              tajuk: "Latihan Bentuk Lazim & Kumpul Semula",
+              langkah: [
+                "Susun digit mengikut rumah Sa, Puluh, Ratus, dan Ribu dengan lurus menggunakan kertas berpetak.",
+                "Bimbing anak cara mengumpul semula (pinjam/bawa ke sebelah) dengan perlahan.",
+                `Gunakan gaya belajar ${kdPrimary} supaya anak tidak keliru.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Selesaikan 5 soalan tambah dan tolak 4 digit dengan bimbingan garis nilai tempat."
+            },
+            {
+              tajuk: "Sifir Visual & Bahagi Sama Banyak",
+              langkah: [
+                "Gunakan jadual sifir atau kumpulan objek kecil untuk memahami konsep darab dan bahagi.",
+                "Selesaikan soalan bahagi mudah tanpa baki terlebih dahulu sebelum bahagi berbaki.",
+                `Terapkan elemen ${kdPrimary} sebagai aktiviti interaktif.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Bahagikan 24 biji gula-gula sama banyak kepada 4 orang kawan. Berapa biji seorang dapat?"
+            }
+          ],
+          pemulihan: [
+            {
+              tajuk: "Pemulihan Nilai Tempat, Tambah/Tolak Asas & Sifir 2–5",
+              langkah: [
+                "Gunakan pembilang maujud (batang aiskrim, butang, duit syiling) untuk mengira nombor.",
+                "Latih tubi tambah dan tolak nombor 2 digit tanpa mengumpul semula sehingga mahir.",
+                `Gunakan permainan nombor santai bercorak ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Lengkapkan garis nombor 10 hingga 100 dan selesaikan 6 soalan tambah dan tolak asas."
+            },
+            {
+              tajuk: "Kenal Nombor, Nilai Digit & Sifir 2 dan 5",
+              langkah: [
+                "Sebut dan tulis nombor dalam angka dan perkataan dengan bimbingan kad nombor.",
+                "Hafal dan nyanyikan sifir 2 dan sifir 5 menggunakan jari atau tepukan tangan.",
+                `Gunakan pendekatan ${kdPrimary} supaya sesi belajar menyeronokkan.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Padankan nombor '340' dengan nilai tempat Ratus, Puluh, dan Sa."
+            },
+            {
+              tajuk: "Operasi Tambah & Tolak Menggunakan Garis Nombor",
+              langkah: [
+                "Lompat ke hadapan pada garis nombor untuk operasi tambah, dan lompat ke belakang untuk tolak.",
+                "Selesaikan 5 latihan mudah setiap hari bersama bimbingan ibu bapa atau guru.",
+                `Beri pujian atas setiap jawapan betul mengikut gaya ${kdPrimary}.`
+              ],
+              contohSoalan: "Contoh Aktiviti: Gunakan garis nombor untuk mencari jawapan bagi 15 + 7 dan 20 - 6."
+            }
+          ]
         }
       };
 
       const result = {};
-      ["BM", "BI", "SN", "MT"].forEach(sub => {
+      ["BM", "BI", "SN", "MT"].forEach((sub, subIdx) => {
         const kObj = kuadran.perSubjek[sub];
         let tier = "pengukuhan";
         if (kObj.key === "pengayaan" || kObj.key === "pengayaan_pengukuhan") tier = "pengayaan";
@@ -2332,14 +2549,24 @@ function doGet(e) {
         else if (kObj.key === "bimbingan") tier = "bimbingan";
         else tier = "pemulihan";
 
+        const pool = templates[sub][tier];
+        const chosen = pool[(variantIndex + subIdx) % pool.length];
+
         result[sub] = {
           kategori: kObj.label,
-          ...templates[sub][tier]
+          ...chosen
         };
       });
 
+      const rumusanPool = [
+        `Cadangan aktiviti intervensi (Set #${variantIndex + 1}) disediakan khas untuk ${student.nama} (${kuadran.keseluruhan.label}) dengan bahasa mudah serta aktiviti praktikal mengikut minat ${kdObjs.map(k => k.nama).join(" & ")}.`,
+        `Panduan aktiviti baharu (Set #${variantIndex + 1}) disusun ringkas untuk membantu ${student.nama} menguasai kemahiran asas dan mencapai tahap ${kuadran.keseluruhan.label} melalui pendekatan ${kdObjs.map(k => k.nama).join(" & ")}.`,
+        `Set latihan intervensi terkini (Set #${variantIndex + 1}) direka supaya mudah dilaksanakan bersama ${student.nama} berdasarkan profil ${kuadran.keseluruhan.label} dan kecerdasan ${kdObjs.map(k => k.nama).join(" & ")}.`
+      ];
+
       return {
-        rumusanAi: `Pelan intervensi bersepadu dijana khusus untuk ${student.nama} (${kuadran.keseluruhan.label}) dengan menggabungkan kekuatan kecerdasan dominan ${kdObjs.map(k => k.nama).join(" & ")}.`,
+        variantIndex,
+        rumusanAi: rumusanPool[variantIndex % rumusanPool.length],
         subjek: result,
         imageUrl: null
       };
@@ -2401,16 +2628,21 @@ function doGet(e) {
       }
 
       const cacheKey = `${student.id}_${state.intervensiMode}`;
-      const fallbackData = buildFallbackSubjectActivities(student, state.intervensiMode);
+      const prevEntry = state.aiActivitiesByStudent[cacheKey];
+      const nextVariant = prevEntry ? ((prevEntry.variantIndex || 0) + 1) : 1;
+      const fallbackData = buildFallbackSubjectActivities(student, state.intervensiMode, nextVariant);
       const kuadran = computeStudentKuadran(student);
       const kdNames = getStudentKecerdasanArray(student).join(", ");
       const targetAudience = state.intervensiMode === "ibubapa" ? "Ibubapa di rumah" : "Guru di dalam bilik darjah";
 
       try {
         const apiKey = "";
+        if (!apiKey) {
+          throw new Error("Gunakan penjana variasi pintar tempatan.");
+        }
         const textApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-        const prompt = `Anda ialah pakar pendidikan Tahun 4 KSSR Semakan Malaysia. Jana cadangan contoh aktiviti intervensi yang praktikal dan menarik untuk ${targetAudience}.
+        const prompt = `Anda ialah pakar pendidikan Tahun 4 KSSR Semakan Malaysia. Jana cadangan contoh aktiviti intervensi BAHARU (Variasi ke-${nextVariant + 1}) menggunakan BAHASA YANG MUDAH, RINGKAS, DAN MESRA SUPAYA MUDAH DIFAHAMI OLEH IBUBAPA untuk ${targetAudience}. Elakkan istilah teknikal yang rumit.
 Profil Murid:
 - Nama: ${student.nama}
 - Kuadran Keseluruhan: ${kuadran.keseluruhan.label}
@@ -2422,7 +2654,7 @@ Profil Murid:
 
 Pulangkan JSON sah sahaja mengikut struktur ini:
 {
-  "rumusanAi": "Ringkasan 1-2 ayat strategi intervensi keseluruhan.",
+  "rumusanAi": "Ringkasan 1-2 ayat dalam bahasa mudah untuk ibubapa/guru.",
   "subjek": {
     "BM": { "tajuk": "...", "langkah": ["...", "...", "..."], "contohSoalan": "..." },
     "BI": { "tajuk": "...", "langkah": ["...", "...", "..."], "contohSoalan": "..." },
@@ -2461,39 +2693,19 @@ Pulangkan JSON sah sahaja mengikut struktur ini:
           });
         }
 
-        let generatedImageUrl = null;
-        try {
-          const imgApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
-          const imgPrompt = `Colorful child-friendly educational infographic illustration for primary school Year 4 students learning Bahasa Melayu, English, Science, and Mathematics with ${kdNames} theme, flat vector style, bright cheerful colors, no text.`;
-          const imgRes = await fetchWithBackoff(imgApiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: imgPrompt }] }],
-              generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
-            })
-          }, 2);
-          const imgData = await imgRes.json();
-          const b64 = imgData?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-          if (b64) {
-            generatedImageUrl = `data:image/png;base64,${b64}`;
-          }
-        } catch (_) {
-          // Gunakan ilustrasi SVG terbina jika penjanaan imej tidak tersedia
-        }
-
         state.aiActivitiesByStudent[cacheKey] = {
+          variantIndex: nextVariant,
           rumusanAi: (parsed && parsed.rumusanAi) ? parsed.rumusanAi : fallbackData.rumusanAi,
           subjek: mergedSubjek,
-          imageUrl: generatedImageUrl
+          imageUrl: null
         };
 
         renderInfographic();
-        showToast("Infografik contoh aktiviti AI berjaya dijana!", "success");
+        showToast(`Contoh aktiviti baharu (Set #${nextVariant + 1}) berjaya dijana!`, "success");
       } catch (err) {
         state.aiActivitiesByStudent[cacheKey] = fallbackData;
         renderInfographic();
-        showToast("Infografik contoh aktiviti pintar berjaya dijana untuk murid ini.", "success");
+        showToast(`Contoh aktiviti baharu (Set #${nextVariant + 1}) berjaya dijana dalam bahasa mudah!`, "success");
       } finally {
         state.aiGenerating = false;
         if (btn) {
@@ -2526,7 +2738,7 @@ Pulangkan JSON sah sahaja mengikut struktur ini:
       const kdObjs = getStudentKecerdasanObjects(student);
       const weakDomains = getBelumMenguasaiList(student);
       const cacheKey = `${student.id}_${state.intervensiMode}`;
-      const aiData = state.aiActivitiesByStudent[cacheKey] || buildFallbackSubjectActivities(student, state.intervensiMode);
+      const aiData = state.aiActivitiesByStudent[cacheKey] || buildFallbackSubjectActivities(student, state.intervensiMode, 0);
 
       const headerBg = isIbu
         ? "from-blue-950 via-blue-900 to-indigo-800"
@@ -2578,47 +2790,27 @@ Pulangkan JSON sah sahaja mengikut struktur ini:
               ${subjectsMeta.map(m => {
                 const kSub = kuadran.perSubjek[m.kode];
                 return `
-                  <div class="bg-white rounded-xl p-3 border border-slate-200 text-center shadow-sm flex flex-col justify-between">
-                    <div class="text-[11px] font-extrabold text-slate-500">${m.kode}</div>
-                    <div class="text-2xl font-black text-slate-900 my-1">${m.gred}</div>
-                    <div class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${kSub.badgeClass}">${kSub.label}</div>
+                  <div class="rounded-xl bg-white border border-slate-200 p-3 text-center space-y-1">
+                    <div class="text-[10px] font-extrabold text-slate-500 uppercase">${m.kode}</div>
+                    <div class="text-xl font-black text-blue-950">${m.gred}</div>
+                    <span class="inline-block px-2 py-0.5 rounded-full border text-[9px] font-extrabold ${kSub.badgeClass}">${kSub.label}</span>
                   </div>
                 `;
               }).join("")}
             </div>
           </div>
 
-          <!-- Rumusan Strategi AI & Ilustrasi Bergambar -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 rounded-2xl p-5 border border-indigo-200">
-            <div class="${aiData.imageUrl ? "lg:col-span-8" : "lg:col-span-12"} space-y-2">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-700 text-white text-[10px] font-extrabold uppercase tracking-wider">
-                ✨ Rumusan Strategi Intervensi Pintar AI
+          <!-- Rumusan Ringkas AI / Aktiviti -->
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800">
+                Rumusan Panduan Aktiviti (Set #${(aiData.variantIndex || 0) + 1})
               </div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${aiData.rumusanAi}</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${kdObjs.map(k => `
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-extrabold text-indigo-950 shadow-sm">
-                    ${k.ikon} ${k.nama}
-                  </span>
-                `).join("")}
-              </div>
+              <p class="text-xs sm:text-sm font-semibold text-indigo-950 leading-relaxed">${aiData.rumusanAi}</p>
             </div>
-            ${aiData.imageUrl ? `
-              <div class="lg:col-span-4">
-                <img src="${aiData.imageUrl}" alt="Ilustrasi Infografik Intervensi" class="w-full h-40 object-cover rounded-2xl border-2 border-white shadow-md" />
-              </div>
-            ` : ""}
-          </div>
-
-          <!-- Status Penguasaan Domain -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2.5">
-              Fokus Penguasaan Domain MPT4
-            </h4>
-            ${weakDomains.length === 0
-              ? `<p class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5">✅ Semua 9 domain mata pelajaran telah dikuasai. Fokus intervensi ditumpukan kepada pengayaan dan pengukuhan potensi.</p>`
-              : `<div class="flex flex-wrap gap-2">${weakDomains.map(d => `<span class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-extrabold">⚠️ Belum Menguasai: ${d}</span>`).join("")}</div>`
-            }
+            <div class="text-[11px] font-bold text-indigo-700 shrink-0">
+              Domain Belum Menguasai: <span class="text-rose-700">${weakDomains.length > 0 ? weakDomains.join(", ") : "Tiada"}</span>
+            </div>
           </div>
 
           <!-- Grid 4 Kad Infografik Contoh Aktiviti Mengikut Mata Pelajaran -->
@@ -2691,6 +2883,50 @@ Pulangkan JSON sah sahaja mengikut struktur ini:
 
     function printInfographicArea() {
       window.print();
+    }
+
+    function loadSampleStudents() {
+      if (!state.isAdmin) {
+        showToast("Hanya Admin dibenarkan memuat semula data contoh.", "error");
+        return;
+      }
+      state.students = [
+        {
+          id: "STD-1001",
+          nama: "MUHAMMAD AMMAR DANISH BIN ZULKIFLI",
+          kelas: "4 Bakti",
+          gredBM: "B",
+          gredBI: "C",
+          gredSN: "B",
+          gredMT: "D",
+          domBMPemahaman: "Menguasai",
+          domBMPenulisan: "Menguasai",
+          domBIPemahaman: "Menguasai",
+          domBIPenulisan: "Belum Menguasai",
+          domMTAsas: "Menguasai",
+          domMTAnalisis: "Belum Menguasai",
+          domSNMengetahui: "Menguasai",
+          domSNMengaplikasi: "Menguasai",
+          domSNMenaakul: "Belum Menguasai",
+          kecerdasan: ["Logik-Matematik", "Visual-Ruang"],
+          skor: 36,
+          markahPenuh: 55,
+          interpretasi: "BAIK",
+          skorItems: {
+            "Logik-Matematik": {
+              subItems: {
+                mt_numerik: { skor: 7, markahPenuh: 10, interpretasi: "BAIK" },
+                mt_persepsi: { skor: 7, markahPenuh: 10, interpretasi: "BAIK" },
+                mt_masalah: { skor: 7, markahPenuh: 10, interpretasi: "BAIK" }
+              }
+            },
+            "Visual-Ruang": { skor: 15, markahPenuh: 25, interpretasi: "BAIK" }
+          }
+        }
+      ];
+      persistStudents();
+      refreshAllViews();
+      showToast("Data contoh murid MPT4 berjaya dimuatkan.", "success");
     }
 
     // =========================================================================
