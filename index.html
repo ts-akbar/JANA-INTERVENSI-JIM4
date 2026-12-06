@@ -945,19 +945,19 @@ function doGet(e) {
     // =========================================================================
     const KECERDASAN_SUBSKILLS = {
       "Verbal - Linguistik Bahasa Melayu": [
-        { key: "bm_perkataan", label: "1. Kemahiran Perkataan" },
-        { key: "bm_konsep", label: "2. Kemahiran Konsep Verbal" },
-        { key: "bm_aplikasi", label: "3. Kemahiran Aplikasi Kritikal" }
+        { key: "bm_perkataan", label: "1. Kemahiran Perkataan", fullMark: 10 },
+        { key: "bm_konsep", label: "2. Kemahiran Konsep Verbal", fullMark: 15 },
+        { key: "bm_aplikasi", label: "3. Kemahiran Aplikasi Kritikal", fullMark: 5 }
       ],
       "Verbal - Linguistik Bahasa Inggeris": [
-        { key: "bi_word", label: "1. Word Skills" },
-        { key: "bi_concept", label: "2. Verbal Concept Skills" },
-        { key: "bi_critical", label: "3. Critical Application Skills" }
+        { key: "bi_word", label: "1. Word Skills", fullMark: 5 },
+        { key: "bi_concept", label: "2. Verbal Concept Skills", fullMark: 20 },
+        { key: "bi_critical", label: "3. Critical Application Skills", fullMark: 5 }
       ],
       "Logik-Matematik": [
-        { key: "mt_numerik", label: "1. Penaakulan Matematik Untuk Sistem Numerik dan Logik Nombor" },
-        { key: "mt_persepsi", label: "2. Penaakulan Matematik Untuk Membuat Persepsi" },
-        { key: "mt_masalah", label: "3. Penyelesaian Masalah" }
+        { key: "mt_numerik", label: "1. Penaakulan Matematik Untuk Sistem Numerik dan Logik Nombor", fullMark: 7 },
+        { key: "mt_persepsi", label: "2. Penaakulan Matematik Untuk Membuat Persepsi", fullMark: 4 },
+        { key: "mt_masalah", label: "3. Penyelesaian Masalah", fullMark: 9 }
       ]
     };
 
@@ -1371,7 +1371,8 @@ function doGet(e) {
       if (subList) {
         const subItems = {};
         subList.forEach(sub => {
-          subItems[sub.key] = { skor: 7, markahPenuh: 10, interpretasi: "BAIK" };
+          const full = sub.fullMark || 10;
+          subItems[sub.key] = { skor: Math.min(7, full), markahPenuh: full, interpretasi: "BAIK" };
         });
         return { subItems };
       }
@@ -1383,14 +1384,15 @@ function doGet(e) {
       if (subList) {
         const subItems = {};
         subList.forEach(sub => {
+          const full = sub.fullMark || 10;
           const existingSub = rawItem && rawItem.subItems && rawItem.subItems[sub.key];
           subItems[sub.key] = existingSub
             ? {
                 skor: Number(existingSub.skor) || 0,
-                markahPenuh: Number(existingSub.markahPenuh) || 10,
+                markahPenuh: Number(existingSub.markahPenuh) || full,
                 interpretasi: existingSub.interpretasi || "BAIK"
               }
-            : { skor: 7, markahPenuh: 10, interpretasi: "BAIK" };
+            : { skor: Math.min(7, full), markahPenuh: full, interpretasi: "BAIK" };
         });
         return { subItems };
       }
@@ -2915,9 +2917,9 @@ Pulangkan JSON sah sahaja mengikut struktur ini:
           skorItems: {
             "Logik-Matematik": {
               subItems: {
-                mt_numerik: { skor: 7, markahPenuh: 10, interpretasi: "BAIK" },
-                mt_persepsi: { skor: 7, markahPenuh: 10, interpretasi: "BAIK" },
-                mt_masalah: { skor: 7, markahPenuh: 10, interpretasi: "BAIK" }
+                mt_numerik: { skor: 5, markahPenuh: 7, interpretasi: "BAIK" },
+                mt_persepsi: { skor: 3, markahPenuh: 4, interpretasi: "BAIK" },
+                mt_masalah: { skor: 7, markahPenuh: 9, interpretasi: "BAIK" }
               }
             },
             "Visual-Ruang": { skor: 15, markahPenuh: 25, interpretasi: "BAIK" }
