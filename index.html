@@ -943,22 +943,57 @@ function doGet(e) {
     // =========================================================================
     // 2. DATA 9 KECERDASAN DOMINAN APTITUD AM TAHUN 4 & BANK AKTIVITI
     // =========================================================================
+    const KECERDASAN_SUBSKILLS = {
+      "Verbal - Linguistik Bahasa Melayu": [
+        { key: "bm_perkataan", label: "1. Kemahiran Perkataan" },
+        { key: "bm_konsep", label: "2. Kemahiran Konsep Verbal" },
+        { key: "bm_aplikasi", label: "3. Kemahiran Aplikasi Kritikal" }
+      ],
+      "Verbal - Linguistik Bahasa Inggeris": [
+        { key: "bi_word", label: "1. Word Skills" },
+        { key: "bi_concept", label: "2. Verbal Concept Skills" },
+        { key: "bi_critical", label: "3. Critical Application Skills" }
+      ],
+      "Logik-Matematik": [
+        { key: "mt_numerik", label: "1. Penaakulan Matematik Untuk Sistem Numerik dan Logik Nombor" },
+        { key: "mt_persepsi", label: "2. Penaakulan Matematik Untuk Membuat Persepsi" },
+        { key: "mt_masalah", label: "3. Penyelesaian Masalah" }
+      ]
+    };
+
     const KECERDASAN_LIST = [
       {
-        id: "Verbal-Linguistik",
-        nama: "Verbal-Linguistik",
+        id: "Verbal - Linguistik Bahasa Melayu",
+        nama: "Verbal - Linguistik Bahasa Melayu",
         ikon: "🗣️",
         warna: "blue",
-        ringkasan: "Kekuatan dalam pertuturan dan penulisan, pembacaan, penceritaan, serta bahasa.",
+        ringkasan: "Kekuatan dalam pertuturan, penulisan, pembacaan, kemahiran perkataan, konsep verbal, dan aplikasi kritikal Bahasa Melayu.",
         ibubapa: [
-          "Sediakan sesi '15 Minit Bercerita Bersama' setiap malam dengan meminta anak menceritakan semula isi penting petikan BM & BI.",
-          "Gunakan kad imbas kosa kata dwibahasa (BM-BI) di ruang makan atau bilik tidur untuk membina ayat mudah setiap hari.",
-          "Galakkan anak membaca label produk, komik ilmiah, atau berita kanak-kanak secara kuat (read aloud) bagi memantapkan sebutan dan pemahaman."
+          "Sediakan sesi '15 Minit Bercerita Bersama' setiap malam dengan meminta anak menceritakan semula isi penting petikan BM.",
+          "Gunakan kad imbas kosa kata BM di ruang makan atau bilik tidur untuk mengukuhkan Kemahiran Perkataan dan Konsep Verbal.",
+          "Galakkan anak membaca rencana atau berita kanak-kanak secara kuat (read aloud) serta bersoal jawab secara kritikal."
         ],
         guru: [
-          "Laksanakan aktiviti 'Gallery Walk & Story Chain' dalam kumpulan kecil bagi melatih kemahiran pemahaman dan penulisan berpandu.",
-          "Gunakan peta alir penceritaan (Story Mountain) untuk membantu murid menyusun perenggan pendahuluan, isi, dan penutup.",
-          "Terapkan teknik penyoalan lisan berperingkat (5W1H) sebelum murid menjawab soalan pemahaman petikan."
+          "Laksanakan aktiviti 'Gallery Walk & Story Chain' dalam kumpulan kecil bagi melatih Kemahiran Konsep Verbal dan penulisan berpandu.",
+          "Gunakan peta alir penceritaan (Story Mountain) untuk membantu murid menyusun idea secara kritikal.",
+          "Terapkan teknik penyoalan lisan berperingkat (5W1H) bagi mengukuhkan Kemahiran Aplikasi Kritikal BM."
+        ]
+      },
+      {
+        id: "Verbal - Linguistik Bahasa Inggeris",
+        nama: "Verbal - Linguistik Bahasa Inggeris",
+        ikon: "📖",
+        warna: "teal",
+        ringkasan: "Kekuatan dalam Word Skills, Verbal Concept Skills, dan Critical Application Skills Bahasa Inggeris.",
+        ibubapa: [
+          "Amalkan sesi bacaan '15 Minutes English Read Aloud' setiap hari untuk mengukuhkan Word Skills dan sebutan.",
+          "Gunakan kad imbas kosa kata Bahasa Inggeris (Word Skills & Verbal Concept) di rumah untuk membina ayat mudah.",
+          "Bimbing anak menjawab soalan pemahaman ringkas dalam Bahasa Inggeris bagi melatih Critical Application Skills."
+        ],
+        guru: [
+          "Jalankan aktiviti 'Word Wall & Vocabulary Relay' bagi mengukuhkan Word Skills dan Verbal Concept Skills murid.",
+          "Gunakan teknik 'Guided Reading & Wh-Questions' untuk melatih Critical Application Skills dalam petikan BI.",
+          "Galakkan lakonan dialog pendek berpasangan bagi meningkatkan kefasihan lisan dan penulisan Bahasa Inggeris."
         ]
       },
       {
@@ -966,15 +1001,15 @@ function doGet(e) {
         nama: "Logik-Matematik",
         ikon: "🧮",
         warna: "amber",
-        ringkasan: "Kekuatan dalam nombor, corak, logik, penaakulan, dan penyelesaian masalah.",
+        ringkasan: "Kekuatan dalam Penaakulan Matematik (Sistem Numerik & Logik Nombor, Membuat Persepsi) dan Penyelesaian Masalah.",
         ibubapa: [
           "Libatkan anak dalam aktiviti harian seperti mengira baki wang belanja, menyukat bahan masakan, atau membaca jadual waktu perjalanan.",
           "Main permainan papan berasaskan strategi dan nombor seperti Dam, Catur, Sudoku Kanak-Kanak, atau teka-teki logik.",
-          "Bimbing anak mengenal pasti kata kunci dalam soalan penyelesaian masalah Matematik menggunakan kaedah garisan maklumat penting."
+          "Bimbing anak mengenal pasti kata kunci dalam soalan Penyelesaian Masalah Matematik menggunakan kaedah garisan maklumat penting."
         ],
         guru: [
-          "Gunakan kaedah Model Bar (Bar Modeling) dan jadual pola nombor bagi mengukuhkan kemahiran mengaplikasi, menganalisis, dan menilai.",
-          "Sediakan stesen cabaran 'Misteri Nombor & Menaakul' yang memerlukan murid membuktikan jawapan dengan langkah kerja sistematik.",
+          "Gunakan kaedah Model Bar (Bar Modeling) dan jadual pola nombor bagi mengukuhkan Penaakulan Matematik & Penyelesaian Masalah.",
+          "Sediakan stesen cabaran 'Misteri Nombor & Persepsi Ruang' yang memerlukan murid membuktikan jawapan dengan langkah kerja sistematik.",
           "Hubungkaitkan eksperimen Sains dengan jadual data dan graf mudah untuk mengasah kemahiran menaakul."
         ]
       },
@@ -1100,14 +1135,14 @@ function doGet(e) {
     ];
 
     function getStudentKecerdasanArray(student) {
-      if (!student) return ["Verbal-Linguistik"];
+      if (!student) return ["Verbal - Linguistik Bahasa Melayu"];
       if (Array.isArray(student.kecerdasan) && student.kecerdasan.length > 0) {
-        return student.kecerdasan;
+        return student.kecerdasan.map(k => k === "Verbal-Linguistik" ? "Verbal - Linguistik Bahasa Melayu" : k);
       }
       if (typeof student.kecerdasan === "string" && student.kecerdasan.trim()) {
-        return student.kecerdasan.split(",").map(s => s.trim()).filter(Boolean);
+        return student.kecerdasan.split(",").map(s => s.trim()).filter(Boolean).map(k => k === "Verbal-Linguistik" ? "Verbal - Linguistik Bahasa Melayu" : k);
       }
-      return ["Verbal-Linguistik"];
+      return ["Verbal - Linguistik Bahasa Melayu"];
     }
 
     function getStudentKecerdasanObjects(student) {
@@ -1376,8 +1411,8 @@ function doGet(e) {
       }
 
       document.getElementById("codeGsDisplay").value = CODE_GS_TEMPLATE;
-      populateKecerdasanDropdown(["Verbal-Linguistik"]);
-      initScorePanelForKecerdasan(["Verbal-Linguistik"]);
+      populateKecerdasanDropdown(["Verbal - Linguistik Bahasa Melayu"]);
+      initScorePanelForKecerdasan(["Verbal - Linguistik Bahasa Melayu"]);
       applyConfigToUI();
       applyLogoToUI();
       updateGsStatusUI();
@@ -1411,13 +1446,50 @@ function doGet(e) {
     // =========================================================================
     // 6. PAPARAN PENERANGAN 9 KECERDASAN DOMINAN & PANEL SKOR MENGIKUT KECERDASAN
     // =========================================================================
+    function createDefaultScoreItem(id) {
+      const subList = KECERDASAN_SUBSKILLS[id];
+      if (subList) {
+        const subItems = {};
+        subList.forEach(sub => {
+          subItems[sub.key] = { skor: 7, markahPenuh: 10, interpretasi: "BAIK" };
+        });
+        return { subItems };
+      }
+      return { skor: 20, markahPenuh: 25, interpretasi: "BAIK" };
+    }
+
+    function normalizeScoreItem(id, rawItem) {
+      const subList = KECERDASAN_SUBSKILLS[id];
+      if (subList) {
+        const subItems = {};
+        subList.forEach(sub => {
+          const existingSub = rawItem && rawItem.subItems && rawItem.subItems[sub.key];
+          subItems[sub.key] = existingSub
+            ? {
+                skor: Number(existingSub.skor) || 0,
+                markahPenuh: Number(existingSub.markahPenuh) || 10,
+                interpretasi: existingSub.interpretasi || "BAIK"
+              }
+            : { skor: 7, markahPenuh: 10, interpretasi: "BAIK" };
+        });
+        return { subItems };
+      }
+      return rawItem && typeof rawItem.skor !== "undefined"
+        ? {
+            skor: Number(rawItem.skor) || 0,
+            markahPenuh: Number(rawItem.markahPenuh) || 25,
+            interpretasi: rawItem.interpretasi || "BAIK"
+          }
+        : { skor: 20, markahPenuh: 25, interpretasi: "BAIK" };
+    }
+
     function getSelectedKecerdasanValues() {
       const scoreChecked = Array.from(document.querySelectorAll('input[name="scoreKecerdasanCheck"]:checked')).map(el => el.value);
       if (scoreChecked.length > 0) return scoreChecked;
-      return Object.keys(currentScoreItems).length > 0 ? Object.keys(currentScoreItems) : ["Verbal-Linguistik"];
+      return Object.keys(currentScoreItems).length > 0 ? Object.keys(currentScoreItems) : ["Verbal - Linguistik Bahasa Melayu"];
     }
 
-    function populateKecerdasanDropdown(selectedIds = ["Verbal-Linguistik"]) {
+    function populateKecerdasanDropdown(selectedIds = ["Verbal - Linguistik Bahasa Melayu"]) {
       updateKecerdasanPreview();
     }
 
@@ -1426,7 +1498,7 @@ function doGet(e) {
       if (!box) return;
       box.innerHTML = `
         <div class="text-[11px] font-extrabold text-indigo-800 uppercase tracking-wide mb-1">
-          Penerangan 9 Kecerdasan Dominan Aptitud Am Tahun 4:
+          Penerangan Kecerdasan Dominan Aptitud Am Tahun 4:
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
           ${KECERDASAN_LIST.map(k => `
@@ -1439,23 +1511,23 @@ function doGet(e) {
       `;
     }
 
-    function initScorePanelForKecerdasan(selectedIds = ["Verbal-Linguistik"], existingItems = null) {
+    function initScorePanelForKecerdasan(selectedIds = ["Verbal - Linguistik Bahasa Melayu"], existingItems = null) {
       const selectorEl = document.getElementById("scoreKecerdasanSelector");
       if (!selectorEl) return;
 
-      const validIds = Array.isArray(selectedIds) && selectedIds.length > 0 ? selectedIds : ["Verbal-Linguistik"];
+      const mappedIds = (Array.isArray(selectedIds) && selectedIds.length > 0 ? selectedIds : ["Verbal - Linguistik Bahasa Melayu"])
+        .map(id => id === "Verbal-Linguistik" ? "Verbal - Linguistik Bahasa Melayu" : id);
+      const validIds = mappedIds.filter(id => KECERDASAN_LIST.some(k => k.id === id));
+      if (validIds.length === 0) validIds.push("Verbal - Linguistik Bahasa Melayu");
+
       const nextItems = {};
       validIds.forEach(id => {
         if (existingItems && existingItems[id]) {
-          nextItems[id] = {
-            skor: Number(existingItems[id].skor) || 0,
-            markahPenuh: Number(existingItems[id].markahPenuh) || 25,
-            interpretasi: existingItems[id].interpretasi || "BAIK"
-          };
+          nextItems[id] = normalizeScoreItem(id, existingItems[id]);
         } else if (currentScoreItems[id]) {
-          nextItems[id] = { ...currentScoreItems[id] };
+          nextItems[id] = normalizeScoreItem(id, currentScoreItems[id]);
         } else {
-          nextItems[id] = { skor: 20, markahPenuh: 25, interpretasi: "BAIK" };
+          nextItems[id] = createDefaultScoreItem(id);
         }
       });
       currentScoreItems = nextItems;
@@ -1489,7 +1561,7 @@ function doGet(e) {
       const selectedIds = Array.from(document.querySelectorAll('input[name="scoreKecerdasanCheck"]:checked')).map(el => el.value);
       const updated = {};
       selectedIds.forEach(id => {
-        updated[id] = currentScoreItems[id] || { skor: 20, markahPenuh: 25, interpretasi: "BAIK" };
+        updated[id] = currentScoreItems[id] ? normalizeScoreItem(id, currentScoreItems[id]) : createDefaultScoreItem(id);
       });
       currentScoreItems = updated;
 
@@ -1516,7 +1588,65 @@ function doGet(e) {
       const ids = Object.keys(currentScoreItems);
       container.innerHTML = ids.map(id => {
         const kObj = KECERDASAN_LIST.find(k => k.id === id) || { ikon: "✨", nama: id };
-        const item = currentScoreItems[id];
+        const item = normalizeScoreItem(id, currentScoreItems[id]);
+        currentScoreItems[id] = item;
+        const subList = KECERDASAN_SUBSKILLS[id];
+
+        if (subList && item.subItems) {
+          const subValues = Object.values(item.subItems);
+          const groupSkor = subValues.reduce((acc, s) => acc + (Number(s.skor) || 0), 0);
+          const groupPenuh = subValues.reduce((acc, s) => acc + (Number(s.markahPenuh) || 0), 0);
+          const groupInterp = subValues.some(s => s.interpretasi === "KURANG POTENSI") ? "KURANG POTENSI" : "BAIK";
+
+          return `
+            <div class="md:col-span-2 rounded-xl bg-white border border-amber-300 p-3.5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <span class="text-xs sm:text-sm font-extrabold text-indigo-950">${kObj.ikon} ${kObj.nama} (3 Pecahan Wajib)</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                  groupInterp === "BAIK" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                }">Jumlah: ${groupSkor} / ${groupPenuh} (${groupInterp})</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${subList.map(sub => {
+                  const subData = item.subItems[sub.key];
+                  return `
+                    <div class="rounded-xl bg-amber-50/50 border border-amber-200 p-3 space-y-2">
+                      <div class="flex items-start justify-between gap-1.5 border-b border-amber-200/70 pb-1.5">
+                        <span class="text-[11px] font-extrabold text-slate-900 leading-snug">${sub.label}</span>
+                        <span class="shrink-0 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${
+                          subData.interpretasi === "BAIK" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                        }">${subData.interpretasi}</span>
+                      </div>
+                      <div class="grid grid-cols-3 gap-1.5">
+                        <div>
+                          <label class="block text-[10px] font-bold text-slate-600 mb-1">Skor Diperoleh</label>
+                          <input type="number" min="0" max="1000" value="${subData.skor}"
+                            oninput="updateSubScoreItem('${id}', '${sub.key}', 'skor', this.value)"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-extrabold text-slate-900" />
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-slate-600 mb-1">Markah Penuh</label>
+                          <input type="number" min="1" max="1000" value="${subData.markahPenuh}"
+                            oninput="updateSubScoreItem('${id}', '${sub.key}', 'markahPenuh', this.value)"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-extrabold text-slate-900" />
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-slate-600 mb-1">Interpretasi</label>
+                          <select onchange="updateSubScoreItem('${id}', '${sub.key}', 'interpretasi', this.value)"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-1.5 py-1.5 text-[11px] font-extrabold text-slate-900">
+                            <option value="BAIK" ${subData.interpretasi === "BAIK" ? "selected" : ""}>BAIK</option>
+                            <option value="KURANG POTENSI" ${subData.interpretasi === "KURANG POTENSI" ? "selected" : ""}>KURANG POTENSI</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div class="rounded-xl bg-white border border-amber-300 p-3.5 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
@@ -1554,6 +1684,17 @@ function doGet(e) {
       recalculateTotalScoreSummary();
     }
 
+    function updateSubScoreItem(id, subKey, field, val) {
+      if (!currentScoreItems[id] || !currentScoreItems[id].subItems || !currentScoreItems[id].subItems[subKey]) return;
+      if (field === "interpretasi") {
+        currentScoreItems[id].subItems[subKey].interpretasi = val;
+        renderScoreItemsInputs();
+        return;
+      }
+      currentScoreItems[id].subItems[subKey][field] = Number(val) || 0;
+      renderScoreItemsInputs();
+    }
+
     function updateSingleScoreItem(id, field, val) {
       if (!currentScoreItems[id]) return;
       if (field === "interpretasi") {
@@ -1566,14 +1707,28 @@ function doGet(e) {
     }
 
     function recalculateTotalScoreSummary() {
-      const items = Object.values(currentScoreItems);
-      const totalSkor = items.reduce((acc, it) => acc + (Number(it.skor) || 0), 0);
-      const totalPenuh = items.reduce((acc, it) => acc + (Number(it.markahPenuh) || 0), 0);
-      const hasKurang = items.some(it => it.interpretasi === "KURANG POTENSI");
+      let totalSkor = 0;
+      let totalPenuh = 0;
+      let hasKurang = false;
+
+      Object.values(currentScoreItems).forEach(it => {
+        if (it && it.subItems) {
+          Object.values(it.subItems).forEach(sub => {
+            totalSkor += Number(sub.skor) || 0;
+            totalPenuh += Number(sub.markahPenuh) || 0;
+            if (sub.interpretasi === "KURANG POTENSI") hasKurang = true;
+          });
+        } else if (it) {
+          totalSkor += Number(it.skor) || 0;
+          totalPenuh += Number(it.markahPenuh) || 0;
+          if (it.interpretasi === "KURANG POTENSI") hasKurang = true;
+        }
+      });
+
       const overallInterp = hasKurang ? "KURANG POTENSI" : "BAIK";
 
       document.getElementById("inputSkor").value = totalSkor;
-      document.getElementById("inputMarkahPenuh").value = totalPenuh || 50;
+      document.getElementById("inputMarkahPenuh").value = totalPenuh || 30;
       document.getElementById("inputInterpretasi").value = overallInterp;
 
       const badge = document.getElementById("scoreSummaryBadge");
@@ -1723,11 +1878,11 @@ function doGet(e) {
       document.getElementById("studentForm").reset();
       document.getElementById("editStudentId").value = "";
       document.getElementById("inputKelas").value = "4 Bakti";
-      document.getElementById("inputSkor").value = 35;
-      document.getElementById("inputMarkahPenuh").value = 50;
+      document.getElementById("inputSkor").value = 21;
+      document.getElementById("inputMarkahPenuh").value = 30;
       document.getElementById("uiBtnSaveStudent").textContent = state.config.btnSave || "Tambah Pelajar";
-      populateKecerdasanDropdown(["Verbal-Linguistik"]);
-      initScorePanelForKecerdasan(["Verbal-Linguistik"]);
+      populateKecerdasanDropdown(["Verbal - Linguistik Bahasa Melayu"]);
+      initScorePanelForKecerdasan(["Verbal - Linguistik Bahasa Melayu"]);
     }
 
     function requestDeleteStudent(id) {
